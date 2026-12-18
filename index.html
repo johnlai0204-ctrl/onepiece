@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>航海王 RPG：偉大航道物語 v0.2-preview.1 A1</title>
+  <!-- 載入 Tailwind CSS -->
+
+  <!-- 載入 Google Fonts：繁體中文襯線體與現代黑體 -->
+
+
+
+  <style>
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:system-ui,sans-serif}body,h1,h2,h3,p,ul{margin:0}ul{list-style:none;padding:0}button,input{font:inherit;color:inherit;margin:0}button{background:transparent;cursor:pointer;padding:0}button:disabled{cursor:default}canvas{display:block;vertical-align:middle}
+.absolute{position:absolute}
+.backdrop-blur-md{backdrop-filter:blur(12px)}
+.backdrop-blur-sm{backdrop-filter:blur(4px)}
+.bg-amber-600\/90{background-color:rgba(217,119,6,0.9)}
+.bg-amber-900{background-color:#78350f}
+.bg-amber-900\/10{background-color:rgba(120,53,15,0.1)}
+.bg-amber-950{background-color:#451a03}
+.bg-amber-950\/10{background-color:rgba(69,26,3,0.1)}
+.bg-amber-950\/20{background-color:rgba(69,26,3,0.2)}
+.bg-black\/40{background-color:rgba(0,0,0,0.4)}
+.bg-black\/75{background-color:rgba(0,0,0,0.75)}
+.bg-emerald-500{background-color:#10b981}
+.bg-emerald-800\/30{background-color:rgba(6,95,70,0.3)}
+.bg-emerald-800\/80{background-color:rgba(6,95,70,0.8)}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--stops))}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--stops))}
+.bg-red-500{background-color:#ef4444}
+.bg-red-900{background-color:#7f1d1d}
+.bg-sky-600{background-color:#0284c7}
+.bg-sky-800\/80{background-color:rgba(7,89,133,0.8)}
+.bg-sky-950{background-color:#082f49}
+.bg-slate-700{background-color:#334155}
+.bg-slate-800{background-color:#1e293b}
+.bg-slate-900{background-color:#0f172a}
+.bg-slate-900\/40{background-color:rgba(15,23,42,0.4)}
+.bg-slate-900\/70{background-color:rgba(15,23,42,0.7)}
+.bg-slate-900\/75{background-color:rgba(15,23,42,0.75)}
+.bg-slate-900\/80{background-color:rgba(15,23,42,0.8)}
+.bg-slate-950{background-color:#020617}
+.bg-slate-950\/60{background-color:rgba(2,6,23,0.6)}
+.bg-yellow-400{background-color:#facc15}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-4{border-width:4px}
+.border-amber-400{border-color:#fbbf24}
+.border-amber-700{border-color:#b45309}
+.border-amber-900\/20{border-color:rgba(120,53,15,0.2)}
+.border-amber-900\/30{border-color:rgba(120,53,15,0.3)}
+.border-amber-900\/40{border-color:rgba(120,53,15,0.4)}
+.border-amber-950{border-color:#451a03}
+.border-b{border-bottom-width:1px}
+.border-b-2{border-bottom-width:2px}
+.border-double{border-style:double}
+.border-emerald-400\/40{border-color:rgba(52,211,153,0.4)}
+.border-purple-400\/30{border-color:rgba(192,132,252,0.3)}
+.border-sky-300{border-color:#7dd3fc}
+.border-sky-400\/40{border-color:rgba(56,189,248,0.4)}
+.border-slate-500\/60{border-color:rgba(100,116,139,0.6)}
+.border-slate-700\/40{border-color:rgba(51,65,85,0.4)}
+.border-slate-700\/70{border-color:rgba(51,65,85,0.7)}
+.border-yellow-200{border-color:#fef08a}
+.border-yellow-300{border-color:#fde047}
+.border-yellow-400\/50{border-color:rgba(250,204,21,0.5)}
+.border-yellow-400\/70{border-color:rgba(250,204,21,0.7)}
+.border-yellow-500\/20{border-color:rgba(234,179,8,0.2)}
+.border-yellow-500\/30{border-color:rgba(234,179,8,0.3)}
+.border-yellow-500\/40{border-color:rgba(234,179,8,0.4)}
+.cursor-default{cursor:default}
+.cursor-not-allowed{cursor:not-allowed}
+.cursor-pointer{cursor:pointer}
+.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}
+.disabled\:opacity-40:disabled{opacity:0.4}
+.disabled\:opacity-45:disabled{opacity:0.45}
+.disabled\:opacity-50:disabled{opacity:0.5}
+.drop-shadow{filter:drop-shadow(0 1px 2px #0003)}
+.drop-shadow-\[0_4px_10px_rgba\(0\,0\,0\,0\.85\)\]{filter:drop-shadow(0 4px 10px rgba(0,0,0,0.85))}
+.drop-shadow-lg{filter:drop-shadow(0 4px 3px #0003)}
+.duration-300{transition-duration:300ms}
+.duration-500{transition-duration:500ms}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.from-amber-500{--from:#f59e0b;--stops:var(--from),var(--to,transparent)}
+.from-amber-500\/30{--from:rgba(245,158,11,0.3);--stops:var(--from),var(--to,transparent)}
+.from-red-700{--from:#b91c1c;--stops:var(--from),var(--to,transparent)}
+.from-red-800{--from:#991b1b;--stops:var(--from),var(--to,transparent)}
+.from-sky-400{--from:#38bdf8;--stops:var(--from),var(--to,transparent)}
+.from-yellow-400{--from:#facc15;--stops:var(--from),var(--to,transparent)}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1.0rem}
+.gap-5{gap:1.25rem}
+.gap-6{gap:1.5rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.h-1{height:0.25rem}
+.h-1\.5{height:0.375rem}
+.h-10{height:2.5rem}
+.h-2{height:0.5rem}
+.h-28{height:7.0rem}
+.h-4{height:1.0rem}
+.h-6{height:1.5rem}
+.h-9{height:2.25rem}
+.h-\[290px\]{height:290px}
+.h-full{height:100%}
+.hover\:bg-amber-900:hover{background-color:#78350f}
+.hover\:bg-emerald-700:hover{background-color:#047857}
+.hover\:bg-red-800:hover{background-color:#991b1b}
+.hover\:bg-sky-500:hover{background-color:#0ea5e9}
+.hover\:bg-sky-700:hover{background-color:#0369a1}
+.hover\:bg-slate-800:hover{background-color:#1e293b}
+.hover\:border-yellow-500\/40:hover{border-color:rgba(234,179,8,0.4)}
+.inline-block{display:inline-block}
+.inset-0{inset:0}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.leading-snug{line-height:1.375}
+.leading-tight{line-height:1.25}
+.left-3{left:0.75rem}
+.max-h-\[280px\]{max-height:280px}
+.max-w-4xl{max-width:56rem}
+.max-w-7xl{max-width:80rem}
+.max-w-lg{max-width:32rem}
+.max-w-sm{max-width:24rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1.0rem}
+.min-h-\[340px\]{min-height:340px}
+.min-h-screen{min-height:100vh}
+.mt-0{margin-top:0.0rem}
+.mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-3{margin-top:0.75rem}
+.mt-4{margin-top:1.0rem}
+.mt-5{margin-top:1.25rem}
+.mt-6{margin-top:1.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-1{margin-top:0.25rem;margin-bottom:0.25rem}
+.my-3{margin-top:0.75rem;margin-bottom:0.75rem}
+.opacity-50{opacity:0.5}
+.overflow-y-auto{overflow-y:auto}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1.0rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.pb-1{padding-bottom:0.25rem}
+.pb-2{padding-bottom:0.5rem}
+.pb-3{padding-bottom:0.75rem}
+.pr-1{padding-right:0.25rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1.0rem;padding-right:1.0rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-0{padding-top:0.0rem;padding-bottom:0.0rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-5{padding-top:1.25rem;padding-bottom:1.25rem}
+.relative{position:relative}
+.right-3{right:0.75rem}
+.right-4{right:1.0rem}
+.ring-2{box-shadow:0 0 0 2px var(--ring,#93c5fd)}
+.ring-yellow-400\/50{--ring:rgba(250,204,21,0.5)}
+.rounded{border-radius:.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.shadow-2xl{box-shadow:0 25px 50px -12px #0004}
+.shadow-lg{box-shadow:0 10px 15px -3px #0002,0 4px 6px -4px #0002}
+.shadow-md{box-shadow:0 4px 6px -1px #0002}
+.space-y-1 > :not([hidden]) ~ :not([hidden]){margin-top:0.25rem}
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.375rem}
+.space-y-2 > :not([hidden]) ~ :not([hidden]){margin-top:0.5rem}
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
+.space-y-3 > :not([hidden]) ~ :not([hidden]){margin-top:0.75rem}
+.space-y-4 > :not([hidden]) ~ :not([hidden]){margin-top:1.0rem}
+.space-y-5 > :not([hidden]) ~ :not([hidden]){margin-top:1.25rem}
+.sticky{position:sticky}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-4xl{font-size:2.25rem;line-height:2.5rem}
+.text-6xl{font-size:3.75rem;line-height:1}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-amber-100{color:#fef3c7}
+.text-amber-200{color:#fde68a}
+.text-amber-300{color:#fcd34d}
+.text-amber-400{color:#fbbf24}
+.text-amber-900{color:#78350f}
+.text-amber-950{color:#451a03}
+.text-amber-950\/50{color:rgba(69,26,3,0.5)}
+.text-amber-950\/90{color:rgba(69,26,3,0.9)}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-emerald-100{color:#d1fae5}
+.text-emerald-300{color:#6ee7b7}
+.text-emerald-800{color:#065f46}
+.text-emerald-950{color:#022c22}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-orange-300{color:#fdba74}
+.text-purple-200{color:#e9d5ff}
+.text-red-300{color:#fca5a5}
+.text-red-800{color:#991b1b}
+.text-red-900{color:#7f1d1d}
+.text-right{text-align:right}
+.text-sky-100{color:#e0f2fe}
+.text-sky-300{color:#7dd3fc}
+.text-slate-200{color:#e2e8f0}
+.text-slate-200\/90{color:rgba(226,232,240,0.9)}
+.text-slate-300{color:#cbd5e1}
+.text-slate-400{color:#94a3b8}
+.text-slate-900{color:#0f172a}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.text-yellow-200{color:#fef08a}
+.text-yellow-300{color:#fde047}
+.text-yellow-400{color:#facc15}
+.to-amber-700{--to:#b45309}
+.to-amber-800{--to:#92400e}
+.to-amber-900\/40{--to:rgba(120,53,15,0.4)}
+.to-yellow-300{--to:#fde047}
+.to-yellow-400{--to:#facc15}
+.top-0{top:0.0rem}
+.top-20{top:5.0rem}
+.top-3{top:0.75rem}
+.tracking-\[0\.25em\]{letter-spacing:0.25em}
+.tracking-\[0\.2em\]{letter-spacing:0.2em}
+.tracking-\[0\.3em\]{letter-spacing:0.3em}
+.tracking-wide{letter-spacing:.025em}
+.tracking-wider{letter-spacing:.05em}
+.tracking-widest{letter-spacing:.1em}
+.transition{transition:color,background-color,border-color,opacity,box-shadow,transform,filter .15s}
+.transition-all{transition:all .15s}
+.uppercase{text-transform:uppercase}
+.w-0{width:0.0rem}
+.w-0\.5{width:0.125rem}
+.w-10{width:2.5rem}
+.w-24{width:6.0rem}
+.w-9{width:2.25rem}
+.w-full{width:100%}
+.whitespace-pre-line{white-space:pre-line}
+.z-40{z-index:40}
+.z-50{z-index:50}
+.z-index{z-index:index}
+.via-amber-500{--stops:var(--from),#f59e0b,var(--to,transparent)}
+.hidden{display:none}
+.overflow-hidden{overflow:hidden}
+@media(min-width:640px){
+.sm\:gap-2{gap:0.5rem}
+.sm\:gap-3{gap:0.75rem}
+.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm\:h-\[360px\]{height:360px}
+.sm\:p-4{padding:1.0rem}
+.sm\:p-5{padding:1.25rem}
+.sm\:p-6{padding:1.5rem}
+.sm\:px-4{padding-left:1.0rem;padding-right:1.0rem}
+.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
+.sm\:text-2xl{font-size:1.5rem;line-height:2rem}
+.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+.sm\:text-5xl{font-size:3rem;line-height:1}
+.sm\:text-7xl{font-size:4.5rem;line-height:1}
+.sm\:text-base{font-size:1rem;line-height:1.5rem}
+.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}
+.sm\:text-sm{font-size:.875rem;line-height:1.25rem}
+.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}
+.sm\:text-xs{font-size:.75rem;line-height:1rem}
+}
+@media(min-width:768px){
+.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1024px){
+.lg\:col-span-2{grid-column:span 2 / span 2}
+.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lg\:max-h-full{max-height:100%}
+}
+.hidden{display:none}
+
+    /* 遊戲專屬主題變數與自訂樣式 */
+    :root {
+      --ocean-deep: #0b1628;
+      --ocean-mid: #132845;
+      --gold-main: #d4af37;
+      --gold-light: #f4d573;
+      --parchment-bg: #f4e4c1;
+      --parchment-dark: #dcc18b;
+      --ink-dark: #2c1e12;
+      --crimson: #b91c1c;
+    }
+
+    body {
+      font-family: system-ui, 'Microsoft JhengHei', sans-serif;
+      background: radial-gradient(circle at top, #17345a 0%, #091221 70%, #050a12 100%);
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    .font-serif-tc {
+      font-family: 'PMingLiU', serif;
+    }
+
+    /* 航海羊皮紙質感卡片 */
+    .parchment-card {
+      background: linear-gradient(135deg, #f8ecd0 0%, #ead3a1 60%, #dfc080 100%);
+      color: var(--ink-dark);
+      border: 2px solid #9e7840;
+      box-shadow: inset 0 0 24px rgba(139, 98, 43, 0.25), 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 深海藍金框 */
+    .navy-panel {
+      background: linear-gradient(160deg, rgba(19, 40, 69, 0.94) 0%, rgba(10, 22, 39, 0.97) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* 金屬質感按鈕 */
+    .btn-gold {
+      background: linear-gradient(180deg, #f3d26d 0%, #c89626 100%);
+      color: #1f1408;
+      border: 1px solid #fff0b3;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: all 0.18s ease;
+    }
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.5);
+    }
+    .btn-gold:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-ocean {
+      background: linear-gradient(180deg, #1f4068 0%, #122640 100%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #f8ecd0;
+      transition: all 0.18s ease;
+    }
+    .btn-ocean:hover:not(:disabled) {
+      background: linear-gradient(180deg, #275080 0%, #183254 100%);
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+    .btn-ocean:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 懸賞單專屬樣式 */
+    .wanted-poster {
+      background: radial-gradient(circle, #f6e7c5 20%, #e1c48a 100%);
+      border: 4px double #5c3d1e;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      color: #2b1d0f;
+      position: relative;
+    }
+
+    /* 記錄指針旋轉動畫 */
+    @keyframes needle-wobble {
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(12deg); }
+    }
+    .log-pose-needle {
+      animation: needle-wobble 2.8s ease-in-out infinite;
+    }
+
+    /* 大招 Cut-in 特寫斜切動畫 */
+    .cutin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.78);
+    }
+    .cutin-overlay.active {
+      display: flex;
+      animation: cutin-fade 1.25s ease forwards;
+    }
+    .cutin-banner {
+      width: 115%;
+      padding: 24px 0;
+      transform: rotate(-5deg) translateX(-120%);
+      background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 45%, #111827 100%);
+      border-top: 4px solid #facc15;
+      border-bottom: 4px solid #facc15;
+      box-shadow: 0 0 40px rgba(250, 204, 21, 0.5);
+    }
+    .cutin-overlay.active .cutin-banner {
+      animation: cutin-slide 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes cutin-slide {
+      0% { transform: rotate(-5deg) translateX(-120%); }
+      18% { transform: rotate(-5deg) translateX(0%); }
+      78% { transform: rotate(-5deg) translateX(0%); opacity: 1; }
+      100% { transform: rotate(-5deg) translateX(120%); opacity: 0; }
+    }
+    @keyframes cutin-fade {
+      0% { opacity: 0; }
+      12% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* 螢幕震動動畫 */
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 6px); }
+      40% { transform: translate(8px, -6px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 5px); }
+      100% { transform: translate(0, 0); }
+    }
+    .screen-shake {
+      animation: shake 0.32s linear;
+    }
+
+    /* Canvas 響應式容器 */
+    #battleCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 0.75rem;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(11, 22, 40, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.5); border-radius: 999px; }
+  
+#saveCenter {padding:12px;margin:12px;border:1px solid #64748b;border-radius:12px} #saveCenter button {min-height:44px;min-width:44px;margin:4px} #saveHealth {white-space:pre-wrap;overflow-wrap:anywhere}
+
+.gl-art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.gl-art-card{display:flex;flex-direction:column;align-items:center;gap:5px;background:#182638;border:1px solid #8d713d;border-radius:12px;padding:10px;color:#fff3ce;min-width:0}
+.gl-art-card svg{image-rendering:pixelated;max-width:100%;height:auto}
+.gl-art-card small{font-size:12px;text-align:center}
+.gl-tier{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.gl-tier button{min-width:44px;min-height:44px;border:1px solid #a98a48;border-radius:6px;background:#25364b;color:#fff}
+.gl-tier button[aria-pressed=true]{background:#e5bd61;color:#201b12}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-40 navy-panel border-b border-yellow-500/40 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 遊戲標題 -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-amber-700 flex items-center justify-center shadow-lg border border-yellow-200 text-xl">
+          ⚓
+        </div>
+        <div>
+          <h1 class="font-serif-tc font-black text-base sm:text-xl text-yellow-300 tracking-wide leading-tight">
+            偉大航道：阿拉巴斯坦戰記
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-300 tracking-wider">ONE PIECE RPG 垂直切片原型</p>
+        </div>
+      </div>
+
+      <!-- 模式切換按鈕組 -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="tabStory" onclick="switchTab('story')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold btn-gold">
+          🗺️ 航海與故事
+        </button>
+        <button id="tabBattle" onclick="switchTab('battle')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold btn-ocean">
+          ⚔️ 戰術決戰
+        </button>
+        <button id="tabCrew" onclick="switchTab('crew')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold btn-ocean">
+          🍎 果實與懸賞單
+        </button>
+      </nav>
+
+      <!-- 資源狀態與存檔按鈕 -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <div class="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-yellow-500/30 flex items-center gap-1.5" title="貝里 (金幣)">
+          <span class="text-yellow-400 font-bold">฿</span>
+          <span id="uiBerries" class="font-bold text-yellow-200">120,000</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-purple-400/30 flex items-center gap-1.5" title="惡魔果實碎片">
+          <span>🔮</span>
+          <span id="uiShards" class="font-bold text-purple-200">5</span>
+        </div>
+        <button onclick="exportSave()" class="px-2.5 py-1.5 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-400/40 text-emerald-100 font-medium transition" title="匯出 JSON 存檔">
+          💾 匯出
+        </button>
+        <label class="px-2.5 py-1.5 rounded-lg bg-sky-800/80 hover:bg-sky-700 border border-sky-400/40 text-sky-100 font-medium cursor-pointer transition" title="匯入 JSON 存檔">
+          📂 匯入
+          <input id="importSaveInput" type="file" accept=".json" class="hidden" onchange="importSave(event)" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 通知訊息橫幅 (取代 alert) ==================== -->
+  <div id="toastBox" class="fixed top-20 right-4 z-50 hidden max-w-sm navy-panel border-yellow-400/70 rounded-xl px-4 py-3 shadow-2xl transition-all">
+    <div class="flex items-start gap-2.5">
+      <span id="toastIcon" class="text-lg">✨</span>
+      <div class="text-sm text-amber-100 font-medium" id="toastMsg">通知訊息</div>
+    </div>
+  </div>
+
+  <!-- ==================== 主內容區域 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- 【模式 1：故事與航海探索】 -->
+    <section id="viewStory" class="space-y-5"><details class="navy-panel rounded-2xl p-4"><summary style="min-height:44px;cursor:pointer">草帽夥伴美術圖鑑（六角色五階，僅預覽）</summary><div id="glGallery" class="gl-art-grid"></div></details>
+      <!-- 頂部：阿拉巴斯坦島嶼節點與記錄指針 -->
+      <div class="navy-panel rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="font-serif-tc text-lg sm:text-xl font-bold text-yellow-300 flex items-center gap-2">
+              <span>🧭</span> 阿拉巴斯坦王國航線圖
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">點擊節點推進劇情與探索，累積磁力解鎖王宮決戰。</p>
+          </div>
+          <!-- 記錄指針狀態 -->
+          <div class="flex items-center gap-3 bg-slate-900/80 px-4 py-2 rounded-xl border border-yellow-500/30">
+            <div class="w-9 h-9 rounded-full border-2 border-yellow-300 bg-sky-950 flex items-center justify-center relative">
+              <div class="w-0.5 h-6 bg-red-500 rounded-full log-pose-needle"></div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400">記錄指針蓄能</div>
+              <div class="flex items-center gap-2">
+                <div class="w-24 h-2 bg-slate-700 rounded-full overflow-hidden">
+                  <div id="logPoseBar" class="h-full bg-gradient-to-r from-sky-400 to-yellow-300 transition-all duration-500" style="width: 35%"></div>
+                </div>
+                <span id="logPoseText" class="text-xs font-bold text-yellow-300">35%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 島嶼節點按鈕列 -->
+        <div id="mapNodesContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- 下方：左側劇情互動 (羊皮紙) ＋ 右側果實探索技能 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- 劇情卡片 -->
+        <div class="lg:col-span-2 parchment-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[340px]">
+          <div>
+            <div class="flex items-center justify-between border-b border-amber-900/20 pb-3 mb-4">
+              <div>
+                <span id="storyChapterBadge" class="inline-block px-2.5 py-0.5 rounded bg-amber-900 text-amber-100 text-xs font-bold mb-1">
+                  第一章・初登陸
+                </span>
+                <h3 id="storyTitle" class="font-serif-tc text-xl sm:text-2xl font-black text-amber-950">
+                  油菜花港口的熱浪
+                </h3>
+              </div>
+              <span id="storyNodeIcon" class="text-4xl">🏜️</span>
+            </div>
+            <p id="storyText" class="text-sm sm:text-base leading-relaxed text-amber-950/90 font-medium whitespace-pre-line">
+              劇情載入中...
+            </p>
+          </div>
+
+          <!-- 對話抉擇區 -->
+          <div class="mt-6 space-y-2.5" id="storyChoicesContainer"></div>
+        </div>
+
+        <!-- 右側：惡魔果實探索技能 & 當前旗標 -->
+        <div class="space-y-4">
+          <div class="navy-panel rounded-2xl p-4 sm:p-5">
+            <h3 class="font-serif-tc text-base font-bold text-yellow-300 mb-3 flex items-center gap-2">
+              <span>🍇</span> 果實戰外探索技能
+            </h3>
+            <p class="text-xs text-slate-300 mb-3">在當前地點施展能力互動，獲得貝里、果實碎片或戰鬥優勢！</p>
+            <div class="space-y-2.5" id="fieldSkillsContainer"></div>
+          </div>
+
+          <!-- 團隊狀態與羈絆摘要 -->
+          <div class="navy-panel rounded-2xl p-4 sm:p-5">
+            <h3 class="font-serif-tc text-base font-bold text-yellow-300 mb-3 flex items-center gap-2">
+              <span>📰</span> 冒險情報與旗標
+            </h3>
+            <ul class="text-xs space-y-2 text-slate-200" id="storyFlagsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 【模式 2：戰術回合 / ATB 動態 Canvas 戰鬥】 -->
+    <section id="viewBattle" class="hidden space-y-4">
+      <!-- 戰鬥畫布主舞台 -->
+      <div id="battleStageWrapper" class="navy-panel rounded-2xl p-3 sm:p-4 relative overflow-hidden">
+        <!-- 頂部敵人狀態條 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2 px-1">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-600/90 text-white text-xs font-bold">七武海 BOSS</span>
+            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-amber-200">
+              沙・克洛克達爾（自然系・沙沙果實）
+            </h2>
+          </div>
+          <!-- 狀態標籤 -->
+          <div id="bossStatusBadges" class="flex items-center gap-2 flex-wrap"></div>
+        </div>
+
+        <!-- Boss 血條 -->
+        <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-yellow-500/40 mb-3 relative">
+          <div id="bossHpBar" class="h-full bg-gradient-to-r from-red-700 via-amber-500 to-yellow-400 transition-all duration-300" style="width: 100%"></div>
+          <div id="bossHpText" class="absolute inset-0 flex items-center justify-center text-[11px] font-bold text-white drop-shadow">
+            2500 / 2500
+          </div>
+        </div>
+
+        <!-- 動態 Canvas 畫布 -->
+        <div class="relative w-full h-[290px] sm:h-[360px] rounded-xl overflow-hidden border border-yellow-500/30 bg-slate-950">
+          <canvas id="battleCanvas"></canvas>
+          <!-- 戰鬥提示角標 -->
+          <div id="battleTurnBanner" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 border border-yellow-400/50 text-xs font-bold text-yellow-200">
+            回合 1・請選擇行動
+          </div>
+          <button onclick="resetBattle()" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-500/60 text-xs text-slate-200 transition">
+            ↻ 重置戰鬥
+          </button>
+        </div>
+      </div>
+
+      <!-- 下方：我方隊伍面板 ＋ 技能指令 ＋ 戰鬥紀錄 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- 我方 3 人隊伍卡片 -->
+        <div class="lg:col-span-2 space-y-3">
+          <div id="partyCardsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+          <!-- 當前行動角色技能指令列 -->
+          <div class="navy-panel rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-serif-tc text-sm sm:text-base font-bold text-yellow-300" id="activeUnitTitle">
+                請選擇技能
+              </h3>
+              <button id="btnWaterBucket" onclick="useWaterBucket()" class="hidden px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white border border-sky-300 transition">
+                🪣 潑出劇情水桶（直接澆濕破防）
+              </button>
+            </div>
+            <div id="skillButtonsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- 戰鬥日誌 -->
+        <div class="navy-panel rounded-2xl p-4 flex flex-col h-full max-h-[280px] lg:max-h-full">
+          <h3 class="font-serif-tc text-sm font-bold text-yellow-300 border-b border-yellow-500/20 pb-2 mb-2">
+            📜 戰況紀錄
+          </h3>
+          <div id="battleLog" class="flex-1 overflow-y-auto space-y-1.5 text-xs text-slate-200 pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 【模式 3：惡魔果實與懸賞單系統】 -->
+    <section id="viewCrew" class="hidden space-y-5">
+      <div class="navy-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-tc text-lg sm:text-xl font-bold text-yellow-300">
+            📜 草帽一夥・懸賞單與果實開發度
+          </h2>
+          <p class="text-xs text-slate-300 mt-0.5">懸賞金隨戰鬥與劇情抉擇動態暴漲；消耗貝里與果實碎片可強化戰力並解鎖「武裝色霸氣」。</p>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] text-slate-400">全團總懸賞金</div>
+          <div id="totalBountyText" class="font-serif-tc text-xl font-black text-yellow-300">฿ 30,000,000</div>
+        </div>
+      </div>
+
+      <!-- 懸賞單網格 -->
+      <div id="wantedPostersContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 大招斜切特寫 (Cut-in) ==================== -->
+  <div id="cutinOverlay" class="cutin-overlay">
+    <div class="cutin-banner flex items-center justify-center px-6 text-center">
+      <div class="max-w-4xl w-full flex items-center justify-center gap-6">
+        <span id="cutinIcon" class="text-6xl sm:text-7xl drop-shadow-lg">👊</span>
+        <div class="text-left">
+          <div id="cutinSub" class="text-yellow-300 font-bold tracking-[0.25em] text-xs sm:text-sm uppercase">
+            ULTIMATE SKILL
+          </div>
+          <div id="cutinTitle" class="font-serif-tc font-black text-3xl sm:text-5xl text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]">
+            橡膠巨人手槍！
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 世界經濟新聞報彈窗 ==================== -->
+  <div id="newspaperModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card max-w-lg w-full rounded-xl p-6 shadow-2xl border-4 border-double border-amber-950 relative">
+      <div class="text-center border-b-2 border-amber-950 pb-3 mb-4">
+        <div class="text-[11px] tracking-[0.3em] font-bold text-amber-900">WORLD ECONOMY NEWS</div>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-black text-amber-950">世界經濟新聞報</h2>
+        <div class="text-xs text-amber-900 mt-1" id="newsDate">海圓曆 1522 年・阿拉巴斯坦號外</div>
+      </div>
+      <div class="space-y-3">
+        <h3 id="newsHeadline" class="font-serif-tc text-xl font-black text-red-900 leading-snug">
+          草帽小子一夥突襲雨地！
+        </h3>
+        <p id="newsBody" class="text-sm leading-relaxed text-amber-950 font-medium">
+          報導內容...
+        </p>
+        <div class="bg-amber-900/10 border border-amber-900/30 rounded-lg p-3 flex items-center justify-between text-sm font-bold text-amber-950">
+          <span>懸賞金變動</span>
+          <span id="newsBountyChange" class="text-red-800">+ ฿ 10,000,000</span>
+        </div>
+      </div>
+      <button onclick="closeNewspaper()" class="mt-5 w-full py-2.5 rounded-lg bg-amber-950 hover:bg-amber-900 text-amber-100 font-bold text-sm transition">
+        收下報紙，繼續航行
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 遊戲核心邏輯 JavaScript ==================== -->
+  <script>(function(root){
+"use strict";
+function createArt(data){
+ const chars="0123456789ABCDEFGHIJ", cache=new Map(), assets=new Map(data.assets.map(a=>[a.id,a]));
+ function runs(id){
+ if(cache.has(id)){const v=cache.get(id);cache.delete(id);cache.set(id,v);return v;}
+ const a=assets.get(id);if(!a)throw Error("unknown art");
+ const out=[];a.rows.forEach((row,y)=>{for(let x=0;x<32;){let end=x+1;while(end<32&&row[end]===row[x])end++;if(row[x]!==".")out.push([x,y,end-x,data.palette[chars.indexOf(row[x])]]);x=end;}});
+ if(cache.size>=32)cache.delete(cache.keys().next().value);cache.set(id,out);return out;
+ }
+ function scaleCheck(s){if(!Number.isSafeInteger(s)||s<1||s>16)throw Error("scale");}
+ function svg(id,s=1){scaleCheck(s);return `<svg xmlns="http://www.w3.org/2000/svg" width="${32*s}" height="${34*s}" viewBox="0 0 32 34" shape-rendering="crispEdges"><ellipse cx="16" cy="32" rx="10" ry="1" fill="#25232d" opacity=".25"/>`+runs(id).map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${c}"/>`).join("")+"</svg>";}
+ function canvas(ctx,id,x=0,y=0,s=1){scaleCheck(s);if(!Number.isInteger(x)||!Number.isInteger(y))throw Error("position");const r=runs(id);ctx.save();try{ctx.imageSmoothingEnabled=false;ctx.globalAlpha*=.25;ctx.fillStyle="#25232d";ctx.beginPath();ctx.ellipse(x+16*s,y+32*s,10*s,s,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha*=4;for(const [a,b,w,c] of r){ctx.fillStyle=c;ctx.fillRect(x+a*s,y+b*s,w*s,s);}}finally{ctx.restore();}}
+ return {svg,canvas,cacheSize:()=>cache.size,clear:()=>cache.clear(),cached:id=>cache.has(id)};
+}
+if(typeof module==="object"&&module.exports)module.exports={createArt};else root.GrandLineArt={createArt};
+})(globalThis);
+
+const GL_ART_DATA={"width":32,"height":32,"palette":["#25232d","#49362f","#83503c","#d88c59","#f5bf87","#ffe0ae","#f4d16b","#b98b38","#b92f3e","#f05a4f","#24547b","#498db0","#285b43","#58a46b","#e7e4dc","#9298a5","#513e72","#a875bb","#d95b91","#e99b39"],"assets":[{"id":"art:luffy:01","name":"魯夫","feature":"草帽、紅背心","tier":1,"rows":["................................","..........000000000000..........",".........06666666666660.........",".........06666666666660.........","........0066666666666600........","......0008888888888888880.......","...00000088888888888888800000...","...07666666666666666666666670...","...07777777777777777777777770...","...00000000000000000000000000...","......00444444444444444000......","......00444444444444444000......","......00444004444440044400......","......00444004444440044400......","......00433004444440033400......","......00033884444444433000......",".......000444422224444000.......","........0044444444444400........",".........00444444444400.........",".........00000000000000.........","........4449994444999444........","........4449994444999444........","........4449994444999444........",".......044499944449994440.......","........0009994444999000........",".........00999A88A99900.........","..........0AAAA00AAAA0..........","...........AAAA..AAAA...........","...........AAAA..AAAA...........","..........11111..11111..........","..........11111..11111..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":true},{"id":"art:luffy:02","name":"魯夫","feature":"沙漠旅裝","tier":2,"rows":["................................","................................",".........000000000000000........","........00066666666660E00.......","........000666666666600E0.......",".......0008888888888888000......",".....0000088888888888880000.....",".....0766666666666666666670.....",".....07777777777777777777700....",".....00E0444444444444400EE00....","......000444444444444400EEE00...","......000444044444404440EE00....",".......00444044444404440EE00....",".......00433044444403340E00.....","........0033844444443300000.....","........000444444444400E00......","........08004444444400E000......",".......00888EEEEEEEEEEE000......",".......0088888EEEEEEEEEE000.....",".......00EE88888EEEEEEEE000.....","......00EEEEE88888EEEEEEE00.....","......00EEEEEEE88888EEEEE000....","......00EEEEEEEEE88888EEEE00....","......0EEEEEEEEEEEE88888EE00....",".....00EEEEEEEEEEEEEE888EEE00...",".....00EEEEEEEEEEEEEEEE8EEE00...",".....0EEEEEAAAAEEAAAAEEEEEEE0...","....00EEEEEAAAAEEAAAAEEEEEEE00..","....0000000AAAA00AAAA000000000..","..........00000..00000..........","..........00000..00000..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:luffy:03","name":"魯夫","feature":"二檔","tier":3,"rows":["..........000000000000..........","..........666666666666..........","..........666666666666..........",".........06666666666660.........",".......00088888888888880........","....000000888888888888800000....","....076666666666666666666670....","....077777777777777777777770....","....000000000000000000000000....",".......004444444444444000.......",".......004444444444444000.......",".......004400444444004400.......",".......004400444444004400.......",".......004300444444003400.......",".......000388444444443000..4....","........0044442222444400..44..4.",".........04444444444440.44444444","..........044444444440.444444444","....4...4.8888888888844444444444","..444.4448888844448888444444444.","444444444488884444888844444.4...",".444444444888844448888844.......",".444444444488844448888848.......","..44444448888844448888888.......","..4..444888888444488888888......",".....4..88AAAAA88AAAAA888.......",".........8AAAAA88AAAAA8.........","..........AAAAA88AAAAA..........","..........AAAAA..AAAAA..........",".........000000..000000.........",".........000000..000000.........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:luffy:04","name":"魯夫","feature":"三檔","tier":4,"rows":[".....0000000000.................",".....6666666666.................",".....6666666666.................","....066666666660................","00000888888888880000............","07666666666666666670............","07777777777777777770............","00000000000000000000............","..0044444444444000....00000.....","..0044444444444000..004444400...","..0044004444004400.03443443400..","..0044004444004400.03443443440..","..00038844444430000434434434440.","...00444222244400.0434434434440.","....044444444440.044344344344440",".....0444444440..044344344344440","........888888844044444444444440","........888888844044444444444440","........888888884044444444444440","........88888888440444444444440.","........88888888840444444444440.","........8888888884.04444444440..","........8888888888.00444444400..","........8888888888..004444400...","........AAAA88AAAA....00000.....","........AAAA..AAAA..............","........AAAA..AAAA..............","........AAAA..AAAA..............","........AAAA..AAAA..............",".......00000..00000.............",".......00000..00000.............","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:luffy:05","name":"魯夫","feature":"四檔","tier":5,"rows":["............00000000............","............66666666............","...........0666666660...........","..........008888888880..........","........0000888888888000........","........0777777777777770........","........0000000000000000........","..........044444444400..........","..........044444444400..........","..........044044440440..........","..........043044440340..........","..........003844444300..........",".........000444444440000........","...00000004404444440444000000...","..0000000444444444444440000000..",".000008000844444444444800000000.",".000088800844444444444800080000.","00000880008844444444488008880000","00008800088844444444488800888000","00088800088844444444488800088800","00008000088844444444488800008880",".000000008888444444488880000080.",".000000008888444444488880000000.","..0000000888844444448888000000..","...00000888888444448888880000...",".....00088888888888888888000....","......0088AAAAA88AAAAA88800.....","........00AAAAA44AAAAA000.......",".........0AAAAA00AAAAA00........",".........00000000000000.........",".........000000..000000.........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:zoro:01","name":"索隆","feature":"綠髮、三刀","tier":1,"rows":["................................","...............C................",".........C....CCC.....C.........","........CCC..CCCCCCCCCCC........",".......CCCCCCCCCCCCCCCCC........","......CCCCDDDDDDDDDDDDCCC.......","......CCCCDDDDDDDDDDDDCCCC......","......CCCCCCCCCCCCCCCCCCCC......","......CCCCCCC44CCCC44CCCC.......","......CCCCCC44444C44444CC0......","......CCCCC4444444444440C0......","......00444444444444444000......","......00444004444440044400......","......00444004444440044400......","......00433004044440033400......","......0003340FF444444331111.....",".......0000FFEEEEEEEEEE1111.....",".......0FFF0444404444401111.....","....00FF0004440FF444400.........","....777..0000FF00000000.........","....777.40FFF0CCCC0CC444........","......00FF00CCCC0FFCC444........","......77744CC00FF00CC444........","......777440FFF0DDDDD4440.......","........00FF00DDDDDDD000........","........7771111CC111100.........","........77711110011110..........","...........1111..1111...........","...........1111..1111...........","..........11111..11111..........","..........11111..11111..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":true},{"id":"art:zoro:02","name":"索隆","feature":"沙漠劍士","tier":2,"rows":["................................","...............C................","..........C...CCC....C..........",".........CCC..CCCCCCCCC.........","........CCCDDDDDDDDDDCC.....0...","........CCCDDDDDDDDDDCCC...0E0..","........CCCCCCCCCCCCCCCC..0EEE..","........CCCCCC4CCC44CCC.00EEE00.","........CCCCC4444C4444C0EEEE00..","........CCCC44444444440EEE000...","........04444444444440EEE00.....","........0444004444000EEE00......","........04440044440EEEE00.......","........003340F440EEE0001.......",".........000FFEE0EEE00111.......",".........F000000EEE000011.......",".......0F00EE0EEEE00EE0.........",".........00E0EEE000EEE00........",".........0E0EEE00EEEEEE0........","........000EEE00EEEEEEE00.......","........0EEEE00EEEEEEEEE0.......",".......0EEE000CCCEEEEEEE00......","......0EEE00ECCCCCCCEEEE00......","....00EEE00EEEEECCCCCCCCE00.....","...0EEEE00EEEEEEEEEECCCCE00.....","..0EEE000EEEEEEEEEEEEEECEE00....","..EEE00EEEEEEEEEEEEEEEEEEE00....","...E00EEEEEEEEEEEEEEEEEEEEE00...","....00EEEEEEEEEEEEEEEEEEEEE00...","...000000000000000000000000000..","................................","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:zoro:03","name":"索隆","feature":"修羅劍士","tier":3,"rows":[".............................0E0","0E0............C.............0E0","0E0.......C...CCC....C.......0E0","0E0......CCC..CCCCCCCCC......0E0","0E0.....CCCDDDDDDDDDDCC......0E0","0E0.....CCCDDDDDDDDDDCCC.....0E0","0E0.....CCCCCCCCCCCCCCCC.....0E0","0E0.....CCCCCC4CCC44CCC......0E0","0E0.....CCCCC4444C4444C0.....0E0","0E0.....CCCC444444444400.....0E0","0E0.....0444444444444400....40E0","0E04....0444004444004440...440E0","0E044...0444004444004440..444444","444444..00000000000000000044444.",".4444444.EEEEEEEEEEEEEEEEE4444..","..444444400000000000000000444...","...4444444CCCCCCCCCCCCC44444....",".....444444CCCCCCCCCCC444444....","......4444CCCCCCCCCCC444444.....",".......444CCCCCCCCCCCCC444......",".......C4CCCCCCCCCCCCCCC4.......","......CCCCCCCCCCCCCCCCCCCC......","......CCCCCCCCCCCCCCCCCCCC......",".....CCCCCCCCCCCCCCCCCCCCCC.....","......CCCCCCCCCCCCCCCCCCCCC.....","........CC11111CC11111CCC.......",".........C11111CC11111C.........","..........11111CC11111..........","..........11111..11111..........",".........000000..000000.........",".........000000..000000.........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:zoro:04","name":"索隆","feature":"九刀流","tier":4,"rows":["...0.........................0..","..F000F0.0F0...C.....0F0.0F000F.",".00F00F0.0F0..CCC....0F0.0F00F00","..0F000F0C0CC.CCCCCCCC0.0F000F0.","..00F00F0CCCCCCCCCCCCC0.0F00F00.","CC.00F00F0CCDDDDDDDDDC00F00F00CC","CDDD0F00F0CCCCCCCCCCCC00F00F0DDC","CDDD00F00FCCCC44CC44CC0F00F00DDC","CCC4C00F0FCCCC444C444C0F0F00CC4C","CC44440F00CCC444444440F00F044444","44444400F004444444444000F0044444","440444000F0440444400440F00044404","430044030F0330404400340F03004403","00FEEEEE000334FF444431F000FEEEEE",".........0000FEEEEEEE1001.......",".........F0F00F000000F011.......",".......GGG0000F0G000F00GGG......",".......GGGG0000F000F00GGGG......","......GGGGGG000F000F0GGGGGG.....","......GGGGGG000F00F00GGGGGG.....","......GGGGGGG00F0F00GGGGGGG.....","......GGGGGGGG000F0GGGGGGGG.....",".....GGGGGGGGG00F00GGGGGGGGG....",".....GGGGGGGGGG0G0GGGGGGGGGG....",".....GGGGGGGGGGGGGGGGGGGGGGG....","....GGGGGGGGGGGGGGGGGGGGGGGGG...","....GGGGG000000GG000000GGGGGG...",".........000000..000000.........",".........000000..000000.........","........0000000..0000000........","........0000000..0000000........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:zoro:05","name":"索隆","feature":"霸氣劍士","tier":5,"rows":["................................","...............C...........0....","..........C...CCC....C....0G0...",".........CCC..CCCCCCCCC..0GGG0..","........CCCDDDDDDDDDDCC.0GGG0...","........CCCDDDDDDDDDDCC0GGG0....","........CCCCCCCCCCCCCC0GGG0.....","........CCCCCC4CCC44C0GGG0......","........CCCCC4444C444GGG0.......","........CCCC444444440GG0........","........044444444440GGG0........","........04440044440GGG00........","........0444004440GGG040........","........003340F40GGG03111.......",".........000FFE0GGG0EE111.......","........0000000GGG0000000.......",".......000CCC0GGG0CCCCC000......",".......000CC0GGG0CCCCCC000......","......000CC0GGG0CCCCCCCC000.....",".....0000C0GGG0CCCCCCCCC000.....",".....000C0GGG0CCCCCCCCCCC000....","....0000CGGG0CCCCCCCCCCCC000....","...0000C0GG0CCCCCCCCCCCCCC000...","...00000GGG0CCCCCCCCCCCCCC0000..","..07000GGG0CCCCCCCCCCCCCCCC000..",".07770GGG0CCCCCCCCCCCCCCCCC0000.",".777777G0C00000CC00000CCCCCC000.","00777777000000000000000000000000","...G777777000000000000000000....","....G77777700000000000000.......",".......77700000..000000.........","........7......................."],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:nami:01","name":"娜美","feature":"橘髮、天候棒","tier":1,"rows":["................................",".............J..................","..........JJJJJJJJJJJJ..........",".......JJJJJJJJJJJJJJJJ.........",".......JJJJJJJJJJJJJJJJJ........","......J666666JJJJJJJJJJJJ.......","......J666666JJJJJJJJJJJJJ......",".....JJJJJJJJJJJJ0JJJJJJJJJ.....",".....JJJJJJJJJJ44444JJJJJJBBB...","....JJJJJJJJJJ4444444JJJJJBBB...","....JJJJJJJJJ444444444JJJJBBB...",".....JJJJ4444444444444JJJJBBB...",".....JJJJ4400444444004JJJJBBB...",".....JJJJ4400444444004JJJJAAA...",".....JJJJ3300444444003JJJJAAA...","......JJJ3344444444443JJJJAAA...","......JJJ04444222244440JJJAAA...","......JJJ04444444444440JJJAAA...","........J00444444444400JJJEEE...",".........00000000000000JJJEEE...","........444EEEEEEEEEE44JJJAAA...","........444DDDDDDDDDD44J..AAA...","........444DDDDDDDDDD444..AAA...",".......0444EEEEEEEEEE4440.AAA...","........000E44444444E000..AAA...",".........00A44444444A00...AAA...","..........0AAAA00AAAA0....AAA...","...........AAAA..AAAA.....AAA...","...........AAAA..AAAA.....AAA...","..........11111..11111....AAA...","..........11111..11111..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":true},{"id":"art:nami:02","name":"娜美","feature":"天候棒","tier":2,"rows":["................................","............J...................","..........JJJJJJJJJJJ.......BBBB",".......JJJJJJJJJJJJJJ.......BBBB",".......JJJJJJJJJJJJJJJ......BBBB","......J66666JJJJJJJJJJJ.....BBBB","......J66666JJJJJJJJJJJJ....BBBB",".....JJJJJJJJJJJ0JJJJJJJJ...AAA.",".....JJJJJJJJJ44444JJJJJBB..AAA.","....JJJJJJJJJ4444444JJJJBB..AAA.",".....JJJJ444444444444JJJBB..AAA.",".....JJJJ400444444004JJJBB.AAA..",".....JJJJ400444444004JJJAA.AAA..",".....JJJJ300444444003JJJAA.AAA..","......JJJ344444444443JJJAA.AAA..","......JJJ044422224444JJJAA.AAA..","......JJJ044444444444JJJAAAAA...","........J044444444440JJJEEAAA...",".........4000000000000JJEEAAA...","........4440EEEEEEEEE0JJAAAAA...","......444440EEEEEEEEE00...AAA...",".....4444444EEEEEEEEE00..AAA....","...444444400EEEEEEEEE000.AAA....","....44444000AAAAAAAAA000.AAA....","....444.0000AAAAAAAAA0000AAA....",".....4...000AAAAAAAAA0000AAA....","...........44440044440...AAA....","...........4444004444...AAA.....","...........4444..4444...AAA.....","..........00000..00000..AAA.....","..........00000..00000..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:nami:03","name":"娜美","feature":"完美天候棒","tier":3,"rows":["................................","............J...................","..........JJJJJJJJJJJ...........",".......JJJJJJJJJJJJJJ...........",".......JJJJJJJJJJJJJJJ..EEEEE...","......J66666JJJJJJJJJJJ.EEEEE...","......J66666JJJJJJJJJJJJEEEEE...",".....JJJJJJJJJJJ0JJJJJJJAAAA....",".....JJJJJJJJJ44444JJJJJAAAA....","....JJJJJJJJJ4444444JJJJAAAA....",".....JJJJ444444444444JJJAAAA....",".....JJJJ400444444004JJJAAAA....",".....JJJJ400444444004JJJAAAA....",".....JJJJ300444444003JJJEEEEE...","BBBBB.JJJ344444444443JJJEEEEE...","BBBBB.JJJ044422224444JJJEEEEE...","BBBBB4JJJ044444444444JJJAAAA....",".4444444J044444444440JJJAAAA....","...4444444000000000000JJAAAA....",".....44444E0EEEEEEEEE0JJAAAA....","......444.00EEEEEEEEE00.AAAA....","........4.00EEEEEEEEE00.AAAA....",".........000EEEEEEEEE000EEEEE...",".........000AAAAAAAAA000EEEEE...","........0000AAAAAAAAA000EEEEE...",".........000AAAAAAAAA000AAAA....","...........44440044440..AAAA....","...........4444004444...AAAA....","...........4444..4444...AAAA....","..........00000..00000..AAAA....","..........00000..00000..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:nami:04","name":"娜美","feature":"雷雲使者","tier":4,"rows":["........................FFFF....","............J.........FFFFFFFF..","..........JJJJJJJJJJJFFFFFFFFFF.",".......JJJJJJJJJJJJJFEEEEEFFFFFF",".......JJJJJJJJJJJJEEEEEEEEEFFFF","......J66666JJJJJJEEEEEEEEEEEFFF","......J66666JJJJJEEEEEEEEEEEEEFF",".....JJJJJJJJJJJ0EEEEEEEEEEEEEFF",".....JJJJJJJJJ444EEEEEEEEEEEEEF.","....JJJJJJJJJ4444EEEEEEEEEEEEE..",".....JJJJ444444444EEEEEEE6EEE...",".....JJJJ4004444440EEEEE66EE....",".....JJJJ400444444004EEE66......",".....JJJJ300444444003JJ6666.....","......JJJ344444444443JJ666666666","......JJJ044422224444J666666666.","......JJJ044444444444J66666666..","........J04444444444066666666...",".........0000000000000JJE666....","........44E0EEEEEEEEE0JJA66.....","..........00EEEEEEEEE00AAA6.....","..........00EEEEEEEEE0AAAAA.....",".........000EEEEEEEEE00AAAA.....",".........BBBBBBBBBBBBBBBAAAA....","........BBBBBBBBBBBBBBBBBAAAA...","........BBBBBBBBBBBBBBBBBAAAAA..",".......BBBBBBBBBBBBBBBBBBBAAAA..","......BBBBBBBBBBBBBBBBBBBBBAAAA.","......BBBBBBBBBBBBBBBBBBBBBAAAAA",".....BBBBBBBBBBBBBBBBBBBBBBBAAA.","..........00000..00000.......A..","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:nami:05","name":"娜美","feature":"宙斯天候","tier":5,"rows":["....EEEEE...............EEEE....","..EEEEEEEEE.J.........EEEEEEEE..",".EEEEEEEEEEEJJJJJJJJJEEEEEEEEEE.","EEEEEEEEEEEEEJJJJJJJJEEEEEEEEEE.","EEEEEEEEEEEEEJJJJJJJEEEEEEFFFFEE","EEEEEEEEEEEEEJJJJJJJEEEEEFFFFFFE","EEEEEEEEEEEEEJJJJJJJEEEEE00FF00E",".EEEEEEEEEEEJJJJ0JJJEEEEF00FF00F","..EEEEEEEEEJJJ44444JEEEEFFFFFFFF","....EEEEEJJJJ4444444JEEEFFFFFFFF",".....JJJJ444444444444EEEFFFFFFFF",".....JJJJ400444444004JEEEFFFFFF.",".....JJJJ400444444004JJJEFFFFFF.",".....JJJJ300444444003JJJAAFFFF..","......JJJ344444444443JJJAA..A...","......JJJ044422224444JJJAA.AAAA.","......JJJ044444444444JJJAAAAAAA.","........J044444444440JJJEAAAAAA.",".........0000000000000JJAAAAAAA.","........44E0EEEEEEEEE0JAAAAAAAA.","..........00EEEEEEEEE0AAAAA.AAA.","..........00EEEEEEEEE00AAA..AAA.",".........000EEEEEEEEE000A....AA.",".........000AAAAAAAAA000.....AAA","........00HHHHHHHHHHHHH00....AAA",".........0HHHHHHHHHHHHH00....AAA",".........HHHHHHHHHHHHHHH.....AAA",".........HHHHHHHHHHHHHHH.....AAA","........HHHHHHHHHHHHHHHHH....AAA","........HHHHHHHHHHHHHHHHH....AAA",".......HHHHHHHHHHHHHHHHHHH......","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:sanji:01","name":"香吉士","feature":"金髮、黑西裝","tier":1,"rows":["................................",".............6..................","...........666666666666.........",".........666666666666666........",".......666666666666666666.......",".......6655555555555566666......",".......66555555555555666666.....",".......66666666666666666666.....","......66666666666666666666......","......66666666666664466666......","......66666666666664446660......","......06666446666644444060......","......00644006666640044400......","......00444004666440044400......","......00433004666440033400......","......0003344446444443EEEEE88...",".......000444422224444000.......","........0044444444444400........",".........00444444444400.........",".........00000EEEE00000.........","........444000EAAE000444........","........444000EAAE000444........","........444000EAAE000444........",".......0444000EAAE0004440.......","........0000000AA0000000........",".........00000000000000.........","..........000000000000..........","...........0000..0000...........","...........0000..0000...........","..........11111..11111..........","..........11111..11111..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:sanji:02","name":"香吉士","feature":"戰鬥西裝","tier":2,"rows":["................................","..............6.................",".............66666666...........","...........66666666666..........",".........665555555556666........",".........6655555555566666.......",".........6666666666666666.......",".........666666666666666........",".........666666666446666........",".........666666666444660........",".........666646666444060........",".........064406666004400........",".........043304664003400........",".........003344644443EEEE8......",".........00044422244400.........","..........0000000000000.........",".........00000EEEE000000........",".......0000000EAAE00000000......",".....000000000EAAE0000000000....","...00000000000EAAE000000000000..",".0000000000000EAAE00000000000000","..444000000000EAAE0000000000444.","..444000000000EAAE0000000000444.","..4440.00000000AA000000000.0444.","..444....00000000000000.....444.",".........00000000000000.........",".........000000..000000.........",".........000000..000000.........",".........000000..000000.........","........0000000..0000000........","........0000000..0000000........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:sanji:03","name":"香吉士","feature":"惡魔風腳","tier":3,"rows":["................................","..............6.................",".............66666666...........","...........66666666666..........",".........665555555556666........",".........6655555555566666.......",".........6666666666666666.......",".........666666666666666........",".........666666666446666........",".........666666666444660........",".........666646666444060........",".........064406666004400........",".........043304664003400...9....",".........003344644443EEEE8.9....",".........00044422244400...999...","..........0000000000000...999..9","..........0000EEEE00000..9999999",".........00000EAAE000000.9996999",".........00000EAAE00000099966999",".........00000EAAE00000999666999","........000000EAAE00000996666999","........000000EAAE00009996666699",".......0000000EAAE00009996666699",".......00000000AA000099996666699",".........00000000000009996999999",".........00000000000000099999...",".........000000.....000..9......","........000000......0...........",".......000000...................","......0000000...................","........0000....................","..........0....................."],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:sanji:04","name":"香吉士","feature":"空中踢技","tier":4,"rows":["................................","..............6.................",".............66666666...........","...........66666666666..........",".........665555555556666........",".........6655555555566666.......",".........6666666666666666.......",".........666666666666666........",".........666666666446666........",".........666666666444660........",".........666646666444060........",".........064406666004400........",".........043304664003400........",".........003344644443EEEE8......",".........00044422244400.........",".....0....0000000000000.........","...0.00...0000EEEE00000.........","..000000000000EAAE000000........",".0000000000000EAAE000000........","00000000000000EAAE000000........",".000.000000000EAAE0000000...0...","..0...000000000AAE0000000..0000.",".......0000000EAAE00000000000000",".......00000000AA000000000000000",".........0000000000000000000000.","FFFFFFFFF..00000000000000000000.","FFFFFFFFF...........0000000000..",".......................000..0...",".........................0......","................................","........................EEEEEEEE","........................EEEEEEEE"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:sanji:05","name":"香吉士","feature":"魔神風腳","tier":5,"rows":["................................","..............6.................",".............66666666...........","...........66666666666.......B..",".........665555555556666.....B..",".........6655555555566666...BB..",".........6666666666666666...BBB.",".........666666666666666....BBB.",".........66666666644666B....BBB.",".........66666666644466BBB.BEBB.",".........66664666644406BBBBBEBB.",".........06440666600440BBBBEEBB.",".........04330466400340BBBBEEBBB",".........003344644443EEBBBBEEBBB",".........0004442224440BBBBEEEEBB","..........000000000000BBBBEEEEBB","..........0000EEEE0000BBBEEEEEBB",".........00000EAAE0000BBBEEEEEBB",".........00000EAAE0000BBBEEEEBB.",".........00000EAAE00000BBBEEBBB.","........000000EAAE00000BBBEEBBB.","........000000EAAE000000BBEBBBB.",".......0000000EAA0000000BBBBB...",".......00000000AA00000000BBB....",".........000000000000000.B......","........000000000000..0.........",".......00000....................","......00000.....................",".....00000......................","......000.......................",".......0........................","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:chopper:01","name":"喬巴","feature":"鹿角、粉紅帽","tier":1,"rows":["................................","....222..................222....","....222.IIIIIIIIIIIIIIII.222....","..222222IIIIIIEEEEIIIIIII22222..","..22222IIIIIIIEEEEIIIIIII22222..","....222IIIIIEEEEEEEEIIIIII22....","....22IIIIIIEEEEEEEEIIIIIII2....","....2IIIIIIIIIEEEEIIIIIIIIII....","...IIIIIIIIIIIEEEEIIIIIIIIII....","...IIIIIIIIIIIIIIIIIIIIIIIIII...","...IIIIIIIIIIIIIIIIIIIIIIIIII...","...IIIIIIIIIIIIIIIIIIIIIIIIII...","......00444004444440044400......","......00444004444440044400......","......00433004AAAA40033400......","......00033444AAAA44433000......",".......0004444AAAA4444000.......","........0044444444444400........",".........00444444444400.........",".........00000000000000.........","........44IIIIIIIIIIII44........","........44IIIIIIIIIIII44........","........44IIIIIIIIIIII44........",".......044IIIIIIIIIIII440.......","........00IIIIIIIIIIII00........",".........00AAAAIIAAAA00.........","..........0AAAA00AAAA0..........","...........A222..222A...........","...........A222..222A...........","..........11222..22211..........","..........11222..22211..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:chopper:02","name":"喬巴","feature":"人型態","tier":2,"rows":["................................",".........22IIIIIIIIII22.........","........222IIIIEEIIII222........","........222IIIIEEIIII222........",".........2IIIIEEEEIIIII.........",".........IIIIIIEEIIIIII.........","........IIIIIIIEEIIIIII.........","........IIIIIIIIIIIIIIII........","........IIIIIIIIIIIIIIII........","..........044044440440..........","..........04304AA40340..........","..........00344AA44300..........","...........0444AA4440...........","..........2222222222222.........","..........2222222222222.........","......2..222444444442222..2.....",".....22222224444444422222222....",".....22222224444444422222222....","....2222222244444444222222222...","...222222222444444442222222222..","..22222222224444444422222222222.","..22222222224444444422222222222.",".2222222222244444444222222222222","22222222222244444444222222222222","..2222.222224444444422222..2222.","....2...2222222222222222....2...","..........222222222222..........","..........22222..22222..........","..........22222..22222..........",".........000000..000000.........",".........000000..000000.........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:chopper:03","name":"喬巴","feature":"重量型態","tier":3,"rows":["................................","........22.IIIIIIIIII.22........",".......2222IIIIEEIIIII222.......","........22IIIEEEEEEIIII2........","........2IIIIEEEEEEIIII2........",".......IIIIIIIIEEIIIIIII........",".......IIIIIIIIIIIIIIIIII.......",".......IIIIIIIIIIIIIIIIII.......",".........00440444404400.........",".........00440444404400.........",".........003344AA443300.........","..........000000000000..........",".........00022222222000.........",".......002222222222222200.......",".....0022222244444422222200.....","....002222244444444442222200....","...00222224444444444442222200...","...22222244444444444444222222...","..2222224444444444444444222222..",".222222244444444444444442222222.","22222222244444444444444222222222","22222222244444444444444222222222","22222222244444444444444222222222","22222222244444444444444222222222",".222222222444444444444222222222.","..2222222224444444444222222222..","...22202222222244222222220222...",".......022222222222222220.......","........2222222222222222........",".......000000000000000000.......",".......00000000..00000000.......","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:chopper:04","name":"喬巴","feature":"功夫型態","tier":4,"rows":["................................",".......22..............22.......",".......22.IIIIIIIIIIII.22.......","......2222IIIIIEEIIIIII222......",".......22IIIIEEEEEEIIII22.......",".......22IIIIEEEEEEIIIII2.......",".......2IIIIIIIEEIIIIIIII.......","......IIIIIIIIIEEIIIIIIII.......","......IIIIIIIIIIIIIIIIIIII......","......IIIIIIIIIIIIIIIIIIII......","......IIIIIIIIIIIIIIIIIIII......","...2.....04400444400440.........","..222....04400444400440......2..","..22222..003444AA444300....222..",".2222222.000444AA444000..222222.","2222222222004222222400.22222222.",".2222222222222222222222222222222","...22222222222222222222222222222","....2222222EEEEEEEEEE222222222..","......22222EEEEEEEEEE2222222....",".......2222EEEEEEEEEE22222......","........222EEEEEEEEEE222........","........222EEEEEEEEEE222........","........222EEEEEEEEEE222........",".........22EEEEEEEEEE22.........","..........222222222222..........","...........2222222222...........","...........2222222222...........","...........2222..2222...........","..........00000..00000..........","..........00000..00000..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:chopper:05","name":"喬巴","feature":"怪物型態","tier":5,"rows":["................................","...2222...................2222..","...2222...................2222..","...22222.................22222..","....2222.................2222...","....22222IIIIIIIIIIIIII.22222...","....22222IIIIIEEEEIIIII.22222...","....22222IIIIIEEEEIIIII222222...","....22222IIIIIEEEEIIIII222222...","....22222IIIIIEEEEIIIII222222...",".....2222IIIIIEEEEIIIII22222....",".....2222IIIIIIIIIIIIII22222....",".....2222I222222222222I22222....",".....22222222222222222222222....","....2222222222222222222222222...","....2222220444444444402222222...","...222222204444444444022222222..","...222222204400440044022222222..","..222222220440AAAA044022222222..","..222222220444AAAA4440222222222.",".222222222044444444440222222222.",".2222222220000000000002222222222","22222222222222222222222222222222",".2222222IIIIIIIIIIIIIIII2222222.",".2222222IIIIIIIIIIIIIIII2222222.","..222222IIIIIIIIIIIIIIII222222..","...22222222222222222222222222...","....222222222222222222222222....","....22222..2222222222..22222....",".....2......22222222......2.....","............22222222............","............22222222............"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:robin:01","name":"羅賓","feature":"黑髮、紫衣","tier":1,"rows":["................................",".............0..................","...........000000000000.........","........0000000000000000........",".......000000000000000000.......","......0GGGFAAAAFFAAAAFGGG0......","......0GGGFAAAAFFAAAAFGGG00.....",".....00GGGFFFFFFFFFFFFGGG000....","....000GGG044444444440GGG000....","....000GGG444444444444GGG000....","....000GGG444444444444GGG000....","....000GGG444444444444GGG000....","....000GGG400444444004GGG000....","....000GGG400444444004GGG000....","....000GGG300444444003GGG000....","....000GGG344444444443GGG000....",".....00000444422224444000000....",".....00000444444444444000000....",".....0000004444444444000000III..","...III000000000000000000000III..","...III00044GGGGGGGGGG4400000....",".....000044GGGGGGGGGG4400000....",".....000044GGGGGGGGGG4400000....",".....000044HHHHHHHHHH4440..0....","........000HHHHHHHHHH000........",".....III.000000GG000000...III...",".....III..000000000000....III...","...........0000..0000...........","...........0000..0000...........","..........11111..11111..........","..........11111..11111..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:robin:02","name":"羅賓","feature":"花花果實","tier":2,"rows":["................................",".............0..................","...........00000000000..........",".........00000000000000.........","........0000000000000000........",".......0GGGAAAAFFAAAAFGG00......","......00GGGFFFFFFFFFFFGG000.....",".....000GGG44444444440GG000.....",".....000GGG44444444444GG000.....","IIII.000GGG44444444444GG000.IIII","IIII.000GGG44444444444GG000.IIII","IIII4000GGG00444444004GG000.IIII","IIII4000GGG00444444004GG0004IIII",".4444400GGG00444444003GG0004444.","..444440GGG44444444443GG0044444.","..4.44444004442222444400004444..","...444444404444444444000444444..","....44444444000000000004444444..",".....I4444444GGGGGGGG44444444...","......044444GGGGGGGG4444444.....","......000444HHHHHHHHH444440.....",".........G4GHHHHHHHHH444........",".........GGGHHHHHHHHHG4G........",".........GGGHHHHHHHHHGGG........","........GGGGHHHHHHHHHGGGG.......","........GGGGGGGGGGGGGGGGG.......","........GGG0000GG0000GGGG.......","........GGG0000GG0000GGGG.......",".......GGGG0000GG0000GGGGG......",".......GGG00000GG00000GGGG......","..........00000..00000..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:robin:03","name":"羅賓","feature":"多重手臂","tier":3,"rows":["................................",".............0..................","...........00000000000..........",".........00000000000000.........","........0000000000000000........",".......0GGGAAAAFFAAAAFGG00......","......00GGGFFFFFFFFFFFGG000.....",".....000GGG44444444440GG000.....",".....000GGG44444444444GG000.....","..4..000GGG44444444444GG000..4..",".444.000GGG44444444444GG000.444.","4444.000GGG00444444004GG000.4444",".4444000GGG00444444004GG0004444.",".4444400GGG00444444003GG0044444.","..444440GGG44444444443GG044444..",".444444400044422224444004444444.","44444444400444444444400044444444",".444444444000000000000044444444.",".4444444444GGGGGGGGGGG444444444.","..4444444444GGGGGGGGG444444444..",".444..4444444HHHHHHH4444444.444.","4444...44444HHHHHHHHH4444...4444",".44444444444HHHHHHHHH4444444444.",".4444444.GGGHHHHHHHHHGGG.444444.","..44....GGGGHHHHHHHHHGGGG...44..","........GGGGGGGGGGGGGGGGG.......","........GGG0000GG0000GGGG.......","........GGG0000GG0000GGGG.......",".......GGGG0000GG0000GGGGG......",".......GGG00000GG00000GGGG......","..........00000..00000..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:robin:04","name":"羅賓","feature":"巨大手臂","tier":4,"rows":["................................","44.44.44.....0..........44.44.44","44.44.44...00000000000..44.44.44","44.44.44.00000000000000.44.44.44","44.44.44000000000000000044.44.44","44444444GGGAAAAFFAAAAFGG44444444","44444444GGGFFFFFFFFFFFGG44444444","44444444GGG44444444440GG44444444",".4444444GGG44444444444GG04444444",".4444444GGG44444444444GG04444444",".4444444GGG44444444444GG04444444",".4444444GGG00444444004GG04444444",".4444444GGG00444444004GG04444444",".4444444GGG00444444003GG04444444",".4444444GGG44444444443GG04444444",".4444444000444222244440004444444",".4444444000444444444400004444444",".4444444400000000000000044444444","...44444444GGGGGGGGGGG44444444..","..4444444444GGGGGGGGG4444444444.","...4444444444HHHHHHH4444444444..","....44444444HHHHHHHHH44444444...","......44444GHHHHHHHHHG44444.....",".......444GGHHHHHHHHHGG444......","........4GGGHHHHHHHHHGGG4.......","........GGGGGGGGGGGGGGGGG.......","........GGG0000GG0000GGGG.......","........GGG0000GG0000GGGG.......",".......GGGG0000GG0000GGGGG......",".......GGG00000GG00000GGGG......","..........00000..00000..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false},{"id":"art:robin:05","name":"羅賓","feature":"惡魔型態","tier":5,"rows":["......G...................G.....",".......GGG...0.........GGG......","........GGGGG0000000GGGGG.......","........GGGGG0000000GGGGG.......","........0GGGGG00000GGGGG........","0......0GGGGGGAFFAAGGGGG00.....0","00....00GGGFGGGFFFGGGFGG000...00","000..000GGG444G444G440GG000...00","000..000GGG44444444444GG000..000","0000.000GGG44444444444GG000.0000","00000000GGG44444444444GG00000000","00000000GGG00444444004GG00000000","00000000GGG00444444004GG00000000","00000000GGG00444444003GG00000000","00000000GGG44444444443GG00000000","00000000000444222244440000000000","00000000000444444444400000000000","00000000000000000000000000000000","00000000000GGGGGGGGGGG0000000000","000000000000GGGGGGGGG00000000000","0000..000000HGGGGGGHH000000.0000","000...0000000GGGGGGH0000000...00","0....00000000GGGGGGH00000000...0",".....00000000GGGGGG000000000....",".....00000000GGGGGG000000000....","....0000000GGGGGGGGGGG0000000...","....00000GG0000GG0000GGG00000...","...000..GGG0000GG0000GGGG..000..","...0...GGGG0000GG0000GGGGG...0..",".......GGG00000GG00000GGGG......","..........00000..00000..........","................................"],"parts":{"body":[7,18,25,31],"head":[0,0,32,20],"anchor":[16,31]},"playable":false}]};
+
+const glArt=GrandLineArt.createArt(GL_ART_DATA);
+const glPreviewTiers=Object.create(null);
+function glPortrait(id,scale=2){return glArt.svg('art:'+id+':01',scale);}
+function glGallery(){
+ const ids=['luffy','zoro','nami','sanji','chopper','robin'];
+ document.getElementById('glGallery').innerHTML=ids.map(id=>{
+ const tier=glPreviewTiers[id]||1;
+ const a=GL_ART_DATA.assets.find(a=>a.id==='art:'+id+':0'+tier);
+ return `<article class="gl-art-card">${glArt.svg(a.id,2)}<strong>${a.name} T${tier}</strong><small>${a.feature}｜${ids.indexOf(id)<3?'外觀預覽':'僅美術素材'}</small><div class="gl-tier">${[1,2,3,4,5].map(t=>`<button type="button" aria-pressed="${t===tier}" onclick="glChoose('${id}',${t})">${t}</button>`).join('')}</div></article>`;
+ }).join('');
+}
+function glChoose(id,t){if(!['luffy','zoro','nami','sanji','chopper','robin'].includes(id)||!Number.isInteger(t)||t<1||t>5)return false;glPreviewTiers[id]=t;glGallery();return true;}
+function glDrawCrew(ctx,id,x,y,w,h,bob=0){
+ const scale=Math.max(1,Math.min(3,Math.floor(w/240),Math.floor(h/150)));
+ const left=Math.max(0,Math.min(Math.floor(w)-32*scale,Math.round(x-16*scale)));
+ const top=Math.max(0,Math.min(Math.floor(h)-34*scale,Math.round(y+22-34*scale+bob)));
+ if(w<32*scale||h<34*scale)return false;
+ glArt.canvas(ctx,'art:'+id+':01',left,top,scale);return {left,top,scale};
+}
+
+(function(){const module={exports:{}};
+const DEFAULT_STATE = {
+      berries: 120000,
+      shards: 5,
+      logPose: 35,
+      currentNodeId: 'nanohana',
+      unlockedNodes: ['nanohana', 'yuba'],
+      flags: {
+        hasWaterBucket: false,      // 是否在劇情中取得水桶（可破防沙鱷）
+        rainlandDone: false,
+        crocodileDefeated: false,
+        fieldRubberUsed: false,
+        fieldFlowerUsed: false,
+        fieldFireUsed: false,
+        newsCount: 0
+      },
+      crew: [
+        {
+          id: 'luffy',
+          name: '蒙其・D・魯夫',
+          shortName: '魯夫',
+          icon: '👒',
+          role: '船長・前鋒',
+          fruitType: '超人系',
+          fruitName: '橡膠果實',
+          level: 1,
+          bounty: 30000000,
+          maxHp: 620,
+          hp: 620,
+          atk: 135,
+          fury: 30,
+          gear2: false,
+          hasHaki: false,
+          color: '#ef4444'
+        },
+        {
+          id: 'zoro',
+          name: '羅羅亞・索隆',
+          shortName: '索隆',
+          icon: '⚔️',
+          role: '劍豪・破甲',
+          fruitType: '無果實',
+          fruitName: '三刀流劍術',
+          level: 1,
+          bounty: 0,
+          maxHp: 560,
+          hp: 560,
+          atk: 150,
+          fury: 20,
+          gear2: false,
+          hasHaki: false,
+          color: '#22c55e'
+        },
+        {
+          id: 'nami',
+          name: '娜美',
+          shortName: '娜美',
+          icon: '🌩️',
+          role: '航海士・天候',
+          fruitType: '無果實',
+          fruitName: '天候棒元素術',
+          level: 1,
+          bounty: 0,
+          maxHp: 420,
+          hp: 420,
+          atk: 105,
+          fury: 40,
+          gear2: false,
+          hasHaki: false,
+          color: '#f59e0b'
+        }
+      ],
+      boss: {
+        name: '沙・克洛克達爾',
+        maxHp: 2500,
+        hp: 2500,
+        wetTurns: 0, // >0 表示處於【潮濕】破防狀態
+        defeated: false
+      }
+    };
+function migrateA2(v) {
+      v.flags ||= {};
+      v.flags.events ||= {};
+      if (v.flags.hasWaterBucket || v.flags.waterBucketConsumed) v.flags.events['nanohana:0']=true;
+      if (v.flags.rainlandDone) v.flags.events['rainbase:0']=true;
+      if (v.boss.defeated) v.flags.crocodileDefeated=true;
+      return v;
+    }
+const LIMIT=1048576;
+const nodes=['nanohana','yuba','rainbase','alubarna'];
+const events=['nanohana:0','nanohana:1','yuba:0','yuba:1','rainbase:0','rainbase:1','alubarna:0'];
+function fail(k){throw Error(k)}
+function obj(v){if(!v||typeof v!=='object'||Array.isArray(v))fail('object');return v}
+function num(v,min=0,max=Number.MAX_SAFE_INTEGER){if(!Number.isSafeInteger(v)||v<min||v>max)fail('number');return v}
+function bool(v){if(typeof v!=='boolean')fail('boolean');return v}
+function parseSave(raw){
+ if(typeof raw!=='string'||new TextEncoder().encode(raw).length>LIMIT)fail('size');
+ const v=JSON.parse(raw,(k,x)=>{if(['__proto__','constructor','prototype'].includes(k))fail('dangerous key');return x});
+ obj(v);const out=structuredClone(DEFAULT_STATE);
+ for(const k of ['berries','shards','logPose'])out[k]=num(v[k],0,k==='logPose'?100:Number.MAX_SAFE_INTEGER);
+ if(!Array.isArray(v.unlockedNodes)||!v.unlockedNodes.every(x=>nodes.includes(x))||!v.unlockedNodes.includes(v.currentNodeId))fail('nodes');
+ out.unlockedNodes=[...new Set(v.unlockedNodes)];out.currentNodeId=v.currentNodeId;
+ obj(v.flags);
+ for(const k of Object.keys(out.flags))out.flags[k]=k==='newsCount'?num(v.flags[k]):bool(v.flags[k]);
+ out.flags.waterBucketConsumed=bool(v.flags.waterBucketConsumed??false);
+ out.flags.events={};
+ if(v.flags.events!==undefined){obj(v.flags.events);for(const k of events)if(Object.hasOwn(v.flags.events,k))out.flags.events[k]=bool(v.flags.events[k]);}
+ if(!Array.isArray(v.crew)||v.crew.length!==3)fail('crew');
+ out.crew.forEach((u,i)=>{const x=obj(v.crew[i]);if(x.id!==u.id)fail('id');
+ for(const k of ['level','bounty','maxHp','hp','atk','fury'])u[k]=num(x[k],['level','maxHp'].includes(k)?1:0,k==='fury'?100:Number.MAX_SAFE_INTEGER);
+ if(u.hp>u.maxHp)fail('hp');for(const k of ['gear2','hasHaki'])u[k]=bool(x[k]);});
+ obj(v.boss);for(const k of ['maxHp','hp','wetTurns'])out.boss[k]=num(v.boss[k],k==='maxHp'?1:0,k==='wetTurns'?3:Number.MAX_SAFE_INTEGER);
+ if(out.boss.hp>out.boss.maxHp)fail('boss hp');out.boss.defeated=bool(v.boss.defeated);
+ if(v.turn!==undefined){obj(v.turn);out.turn={active:num(v.turn.active,0,2),round:num(v.turn.round,1)};}
+ return migrateA2(out);
+}
+module.exports={parseSave,DEFAULT_STATE,LIMIT};
+
+globalThis.GrandLineValidator=module.exports;})();
+// Synchronous single-writer storage protocol; inject Storage and validator.
+(function(root){
+"use strict";
+const PREFIX="grandline.rpg.save.v1.";
+const keys={main:PREFIX+"main", backups:[1,2,3].map(i=>PREFIX+"backup."+i), journals:[1,2].map(i=>PREFIX+"journal."+i)};
+const all=[keys.main,...keys.backups,...keys.journals];
+function strictJSON(s,limit=1048576){
+ if(typeof s!=="string"||new TextEncoder().encode(s).length>limit)throw Error("size");
+ let i=0; const ws=()=>{while(/[ \r\n\t]/.test(s[i]||"")&&i<s.length)i++};
+ function str(){let start=i++;while(i<s.length){let c=s[i++];if(c==="\\"){i++;continue}if(c==='"')return JSON.parse(s.slice(start,i));}throw Error("string")}
+ function val(d){if(d>64)throw Error("depth");ws();let c=s[i];
+ if(c==='"'){str();return}
+ if(c==="{"||c==="["){i++;ws();let end=c==="{"?"}":"]",seen=new Set();if(s[i]===end){i++;return}
+ while(true){ws();if(c==="{"){if(s[i]!=='"')throw Error("key");let k=str();if(seen.has(k)||["__proto__","constructor","prototype"].includes(k))throw Error("duplicate/dangerous key");seen.add(k);ws();if(s[i++]!==":")throw Error("colon")}
+ val(d+1);ws();let x=s[i++];if(x===end)return;if(x!==",")throw Error("separator")}}
+ else {let re=/(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/y;re.lastIndex=i;let m=re.exec(s);if(!m)throw Error("value");i+=m[0].length}}
+ val(0);ws();if(i!==s.length)throw Error("trailing");return JSON.parse(s);
+}
+// Noncryptographic corruption checksum, not authentication.
+function checksum(s){let h=2166136261;for(const b of new TextEncoder().encode(s))h=Math.imul(h^b,16777619);return (h>>>0).toString(16).padStart(8,"0")}
+function createStorage(storage,parseSave){
+ const validate=s=>{strictJSON(s);return parseSave(s)};
+ function pack(seq,state){let payload=JSON.stringify(validate(JSON.stringify(state)));return JSON.stringify({version:1,seq,payload,checksum:checksum(JSON.stringify([1,seq,payload]))})}
+ function unpack(raw){let e=strictJSON(raw,6291456);if(!e||e.version!==1||!Number.isSafeInteger(e.seq)||e.seq<0||typeof e.payload!=="string"||e.checksum!==checksum(JSON.stringify([1,e.seq,e.payload])))throw Error("envelope");return {seq:e.seq,state:validate(e.payload),raw}}
+ function read(k){return storage.getItem(k)}
+ function put(k,v){if(v===null)storage.removeItem(k);else storage.setItem(k,v);if(read(k)!==v)throw Error("readback")}
+ function snapshot(){return all.map(read)}
+ function restore(s){try{for(let i=0;i<all.length;i++){if(read(all[i])!==s[i])put(all[i],s[i])}return true}catch(e){return false}}
+ function candidates(s){return s.slice(0,4).map((v,i)=>{try{return {...unpack(v),index:i}}catch{return null}}).filter(Boolean)}
+ function journal(raw){let j=strictJSON(raw,12582912);if(!j||j.version!==1||typeof j.before!=="string"||typeof j.after!=="string"||j.checksum!==checksum(JSON.stringify([j.before,j.after])))throw Error("journal");let b=unpack(j.before),a=unpack(j.after);if(a.seq!==b.seq+1)throw Error("sequence");return {b,a,raw}}
+ function load(){let s=snapshot(),c=candidates(s),js=s.slice(4).filter(x=>x!==null);
+ if(js.length){let valid=js.map(x=>{try{return journal(x)}catch{return null}}).filter(Boolean);
+ if(!valid.length){
+ // A torn first journal can be discarded only with four identical valid copies.
+ if(c.length!==4||c.some(x=>x.raw!==c[0].raw))return {status:"blocked"};
+ try{for(const k of keys.journals)put(k,null)}catch{return {status:"pending"}}
+ return {status:"ok",seq:c[0].seq,state:c[0].state,recovered:true};
+ }
+ if(valid.some(j=>j.raw!==valid[0].raw))return {status:"blocked"};
+ let {b,a}=valid[0];if(c.some(x=>x.seq>a.seq||(x.seq===a.seq&&x.raw!==a.raw)||(x.seq===b.seq&&x.raw!==b.raw)))return {status:"blocked"};
+ // Any durable after-copy proves the commit marker was reached.
+ let chosen=c.some(x=>x.raw===a.raw)?a:b;
+ try{put(keys.main,chosen.raw);for(const k of keys.backups)put(k,chosen.raw);for(const k of keys.journals)put(k,null)}catch{return {status:"pending"}}
+ return {status:"ok",seq:chosen.seq,state:chosen.state,recovered:true}}
+ if(!c.length)return {status:s.every(x=>x===null)?"empty":"blocked"};
+ c.sort((a,b)=>b.seq-a.seq);if(c.some(x=>x.seq===c[0].seq&&x.raw!==c[0].raw))return {status:"blocked"};
+ return {status:"ok",seq:c[0].seq,state:c[0].state,recovered:c[0].index!==0};
+ }
+ function initialize(state){let s=snapshot();if(s.some(x=>x!==null))return {status:"blocked"};try{let raw=pack(0,state);for(const k of keys.backups)put(k,raw);put(keys.main,raw);return load()}catch(e){return {status:restore(s)?"rolledback":"pending",error:String(e)}}}
+ function commit(state,expected){let cur=load();if(cur.status!=="ok"||cur.seq!==expected||expected===Number.MAX_SAFE_INTEGER)return {status:"blocked"};
+ let s=snapshot();try{let before=pack(cur.seq,cur.state),after=pack(cur.seq+1,state);
+ let j=JSON.stringify({version:1,before,after,checksum:checksum(JSON.stringify([before,after]))});
+ for(const k of keys.journals)put(k,j);
+ // Keep three complete prior snapshots until commit marker is durable.
+ for(const k of keys.backups)put(k,before);
+ put(keys.main,after);
+ for(const k of keys.backups)put(k,after);
+ for(const k of keys.journals)put(k,null);
+ return {status:"ok",seq:cur.seq+1,state:unpack(after).state};
+ }catch(e){return {status:restore(s)?"rolledback":"pending",error:String(e)}}}
+ function inspect(){const s=snapshot();const rows=s.map((raw,i)=>{if(raw===null)return {status:"empty"};try{const v=i<4?unpack(raw):journal(raw).a;return {status:"valid",seq:v.seq}}catch(e){return {status:"invalid"}}});if(rows[4].status==="valid"&&rows[5].status==="valid"&&s[4]!==s[5]){rows[4].status=rows[5].status="conflict"}return rows}
+ return {load,initialize,commit,validate,keys,inspect};
+}
+
+// All callers sharing a namespace must use this adapter, including load/recovery.
+function createLockedStorage(storage,parseSave,locks){
+ if(!locks||typeof locks.request!=="function")throw Error("Web Locks required");
+ const core=createStorage(storage,parseSave);
+ const run=(method,args)=>locks.request(PREFIX+"writer",{mode:"exclusive"},()=>core[method](...args));
+ return {load:()=>run("load",[]),initialize:(...a)=>run("initialize",a),commit:(...a)=>run("commit",a),keys:core.keys,inspect:()=>run("inspect",[])};
+}
+const api={createStorage,createLockedStorage,strictJSON,keys};if(typeof module!=="undefined")module.exports=api;else root.GrandLineStorage=api;
+})(globalThis);
+
+
+    /* ============================================================
+     * 1. 遊戲全局狀態 (可完整匯出/匯入 JSON)
+     * ============================================================ */
+    const DEFAULT_STATE = {
+      berries: 120000,
+      shards: 5,
+      logPose: 35,
+      currentNodeId: 'nanohana',
+      unlockedNodes: ['nanohana', 'yuba'],
+      flags: {
+        hasWaterBucket: false,      // 是否在劇情中取得水桶（可破防沙鱷）
+        rainlandDone: false,
+        crocodileDefeated: false,
+        fieldRubberUsed: false,
+        fieldFlowerUsed: false,
+        fieldFireUsed: false,
+        newsCount: 0
+      },
+      crew: [
+        {
+          id: 'luffy',
+          name: '蒙其・D・魯夫',
+          shortName: '魯夫',
+          icon: '👒',
+          role: '船長・前鋒',
+          fruitType: '超人系',
+          fruitName: '橡膠果實',
+          level: 1,
+          bounty: 30000000,
+          maxHp: 620,
+          hp: 620,
+          atk: 135,
+          fury: 30,
+          gear2: false,
+          hasHaki: false,
+          color: '#ef4444'
+        },
+        {
+          id: 'zoro',
+          name: '羅羅亞・索隆',
+          shortName: '索隆',
+          icon: '⚔️',
+          role: '劍豪・破甲',
+          fruitType: '無果實',
+          fruitName: '三刀流劍術',
+          level: 1,
+          bounty: 0,
+          maxHp: 560,
+          hp: 560,
+          atk: 150,
+          fury: 20,
+          gear2: false,
+          hasHaki: false,
+          color: '#22c55e'
+        },
+        {
+          id: 'nami',
+          name: '娜美',
+          shortName: '娜美',
+          icon: '🌩️',
+          role: '航海士・天候',
+          fruitType: '無果實',
+          fruitName: '天候棒元素術',
+          level: 1,
+          bounty: 0,
+          maxHp: 420,
+          hp: 420,
+          atk: 105,
+          fury: 40,
+          gear2: false,
+          hasHaki: false,
+          color: '#f59e0b'
+        }
+      ],
+      boss: {
+        name: '沙・克洛克達爾',
+        maxHp: 2500,
+        hp: 2500,
+        wetTurns: 0, // >0 表示處於【潮濕】破防狀態
+        defeated: false
+      }
+    };
+
+    let state = structuredClone(DEFAULT_STATE);
+    const eventId = (node, idx) => node + ':' + idx;
+    const safe = n => Number.isSafeInteger(n) && n >= 0;
+    function safeResources() {
+      return [state.berries,state.shards,state.logPose,state.flags.newsCount,
+        ...state.crew.flatMap(u=>[u.atk,u.bounty,u.level,u.maxHp,u.hp])].every(safe);
+    }
+    function transaction(fn) {
+      if (!safeResources()) return false;
+      const before = structuredClone(state);
+      try { fn(); if (!safeResources()) throw Error('resource boundary'); return true; }
+      catch(e) { state = before; refreshAllUI(); return false; }
+    }
+    function migrateA2(v) {
+      v.flags ||= {};
+      v.flags.events ||= {};
+      if (v.flags.hasWaterBucket || v.flags.waterBucketConsumed) v.flags.events['nanohana:0']=true;
+      if (v.flags.rainlandDone) v.flags.events['rainbase:0']=true;
+      if (v.boss.defeated) v.flags.crocodileDefeated=true;
+      return v;
+    }
+    migrateA2(state);
+    function battleUnlocked() {
+      return state.unlockedNodes.includes('alubarna') && state.logPose === 100;
+    }
+
+    // 島嶼劇情節點資料
+    const STORY_NODES = [
+      {
+        id: 'nanohana',
+        name: '油菜花港口',
+        chapter: '第一章・登陸阿拉巴斯坦',
+        icon: '⛵',
+        text: '熾熱的沙漠之風迎面吹來。你們剛停靠油菜花港口，便聽見鎮上流傳著「跳舞粉」引發旱災的謠言。前方路口似乎有海軍與巴洛克華克的眼線正在盯梢，同時一名小販在兜售裝滿冰水的木桶。',
+        choices: [
+          {
+            label: '買下「沙漠大水桶」（฿ 20,000，戰鬥中可破防沙鱷）',
+            costBerries: 20000,
+            flagCheck: 'hasWaterBucket',
+            action: () => {
+              state.berries -= 20000;
+              state.flags.hasWaterBucket = true;
+              state.logPose = Math.min(100, state.logPose + 25);
+              unlockNode('rainbase');
+              showToast('獲得關鍵道具【沙漠大水桶】！可在決戰中直接澆濕克洛克達爾。', '🪣');
+              openNewspaper('港口暗潮湧動！草帽一夥大量收購飲用水', '據目擊者稱，草帽小子一夥在油菜花港口高價買走巨型水桶，海軍分析其目標直指巴洛克華克高層。', '+ ฿ 5,000,000');
+              addBounty('luffy', 5000000);
+            }
+          },
+          {
+            label: '高調宣戰！擊退海軍探子（懸賞金大幅上升）',
+            action: () => {
+              state.berries += 35000;
+              state.shards += 2;
+              state.logPose = Math.min(100, state.logPose + 25);
+              unlockNode('rainbase');
+              addBounty('luffy', 10000000);
+              addBounty('zoro', 8000000);
+              showToast('擊退探子，獲得 ฿35,000 與果實碎片×2！', '🔥');
+              openNewspaper('油菜花港騷亂！草帽海賊團正面擊潰監視部隊', '海軍本部已緊急上調阿拉巴斯坦海域警戒等級，劍豪索隆的名字首度登上通緝令！', '+ ฿ 18,000,000');
+            }
+          }
+        ]
+      },
+      {
+        id: 'yuba',
+        name: '猶巴綠洲',
+        chapter: '第二章・沙塵中的堅持',
+        icon: '🏜️',
+        text: '昔日繁華的猶巴綠洲如今被漫天黃沙淹沒。老人多托獨自拿著鏟子不斷挖掘乾涸的泉眼，他堅信「雨一定會再降下來」。\n\n此時砂暴即將來襲，你們必須決定下一步行動。',
+        choices: [
+          {
+            label: '協助多托挖掘水源（獲得娜美天候強化＋果實碎片）',
+            action: () => {
+              state.shards += 3;
+              state.crew[2].atk += 20;
+              state.logPose = Math.min(100, state.logPose + 30);
+              unlockNode('rainbase');
+              showToast('娜美領悟更強的天候術！攻擊力 +20，獲得果實碎片×3。', '💧');
+            }
+          },
+          {
+            label: '立刻朝「雨地」突進，直搗克洛克達爾據點',
+            action: () => {
+              state.berries += 50000;
+              state.logPose = Math.min(100, state.logPose + 35);
+              unlockNode('rainbase');
+              addBounty('luffy', 5000000);
+              showToast('搶先一步抵達雨地周邊，籌得補給 ฿50,000！', '🏃');
+            }
+          }
+        ]
+      },
+      {
+        id: 'rainbase',
+        name: '雨地（賭場）',
+        chapter: '第三章・雨宴的陷阱',
+        icon: '🎰',
+        text: '只有這座城市像海市蜃樓般綠意盎然，克洛克達爾就在「雨宴」賭場深處。這裡隨處可見海樓石牢籠的殘骸，你們意識到：如果沒有「水」或「霸氣」，任何物理攻擊都會直接穿過他的身體！',
+        choices: [
+          {
+            label: '潛入寶庫搜括軍資並解鎖【阿爾巴那王宮】',
+            action: () => {
+              state.berries += 80000;
+              state.shards += 3;
+              state.logPose = 100;
+              state.flags.rainlandDone = true;
+              unlockNode('alubarna');
+              showToast('記錄指針蓄能 100%！【阿爾巴那王宮】決戰已解鎖！', '🧭');
+              openNewspaper('雨地賭場遭突襲！克洛克達爾首度現身怒吼', '世界經濟新聞報獨家報導：草帽一夥成功脫離海樓石陷阱，正朝首都阿爾巴那全速進軍！', '+ ฿ 12,000,000');
+              addBounty('luffy', 8000000);
+              addBounty('nami', 4000000);
+            }
+          },
+          {
+            label: '直接前往戰場挑戰克洛克達爾！',
+            action: () => {
+              state.logPose = 100;
+              unlockNode('alubarna');
+              deferredUI.push(()=>battleSwitch('battle'));
+            }
+          }
+        ]
+      },
+      {
+        id: 'alubarna',
+        name: '阿爾巴那王宮',
+        chapter: '最終章・沙漠王國的黎明',
+        icon: '🏰',
+        text: '王宮廣場已陷入混戰，鐘樓倒數即將響起。沙・克洛克達爾佇立在斷垣殘壁之上，周身環繞著遮天蔽日的黃沙！\n\n「弱者啊，讓你們見識一下自然系果實的真正力量吧！」',
+        choices: [
+          {
+            label: '⚔️ 立刻進入最終決戰（克洛克達爾）',
+            action: () => {
+              deferredUI.push(()=>battleSwitch('battle'));
+            }
+          }
+        ]
+      }
+    ];
+
+    // 戰鬥演出與狀態
+    let activeUnitIdx = 0;
+    let battlePage = 'story', rafId = null, generation = 0, importSequence = 0;
+    let pending = new Map();
+    const lost = () => state.crew.every(u => u.hp <= 0);
+    const playable = () => battlePage === 'battle' && !document.hidden && battleUnlocked() && !lost() && state.boss.hp > 0 && !state.boss.defeated;
+    function arm(task) {
+      task.started = Date.now();
+      task.id = setTimeout(() => {
+        pending.delete(task);
+        if (task.gen === generation) {try{task.fn()}catch(e){if(battleTxn)abortBattle(true);else throw e}}
+      }, task.remaining);
+    }
+    function battleLater(fn, ms) {
+      const task = {fn, remaining:ms, gen:generation, id:null};
+      pending.set(task,task);
+      if (!document.hidden) arm(task);
+    }
+    function cancelBattle() {
+      generation++;
+      for (const t of pending.keys()) clearTimeout(t.id);
+      pending.clear(); isAnimating = false;
+      effects = []; floatingTexts = []; hitstopTimer = 0;
+      document.getElementById('cutinOverlay').classList.remove('active');
+    }
+    function syncRAF() {
+      if (battlePage === 'battle' && !document.hidden) {
+        if (rafId === null) rafId = requestAnimationFrame(animateBattle);
+      } else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+    document.addEventListener('visibilitychange', () => {
+      for (const t of pending.keys()) {
+        if (document.hidden && t.id !== null) {
+          clearTimeout(t.id); t.id = null;
+          t.remaining = Math.max(0,t.remaining-(Date.now()-t.started));
+        } else if (!document.hidden && t.id === null) arm(t);
+      }
+      syncRAF();
+    });
+    let battleRound = 1;
+    let isAnimating = false;
+    let hitstopTimer = 0;
+    let sandParticles = [];
+    let effects = []; // { type, progress, ... }
+    let floatingTexts = []; // { text, x, y, color, life, maxLife }
+
+    /* ============================================================
+     * 2. 工具函式：通知、報紙、存檔匯出匯入
+     * ============================================================ */
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+    }
+
+    function openNewspaper(headline, body, bountyChange) {
+      state.flags.newsCount += 1;
+      document.getElementById('newsHeadline').textContent = headline;
+      document.getElementById('newsBody').textContent = body;
+      document.getElementById('newsBountyChange').textContent = bountyChange;
+      document.getElementById('newspaperModal').classList.remove('hidden');
+    }
+
+    function closeNewspaper() {
+      document.getElementById('newspaperModal').classList.add('hidden');
+    }
+
+    function addBounty(crewId, amount) {
+      const unit = state.crew.find(c => c.id === crewId);
+      if (unit) unit.bounty += amount;
+      updateHeaderUI();
+      renderCrewView();
+    }
+
+    function unlockNode(nodeId) {
+      if (!state.unlockedNodes.includes(nodeId)) {
+        state.unlockedNodes.push(nodeId);
+      }
+    }
+
+    // 匯出 JSON 存檔
+    function exportSave() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `onepiece_alabasta_save_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('存檔已匯出為 JSON 檔案！', '💾');
+    }
+
+    // 匯入 JSON 存檔
+    function importSave(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const ticket = ++importSequence;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (ticket !== importSequence) return;
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.crew || !parsed.boss) {
+            throw new Error('存檔格式不正確');
+          }
+          if (!Array.isArray(parsed.crew) || parsed.crew.length !== 3 || !parsed.crew.every((u,i)=>u.id === DEFAULT_STATE.crew[i].id && safe(u.hp) && safe(u.maxHp) && u.maxHp > 0 && u.hp <= u.maxHp && safe(u.atk) && safe(u.fury) && u.fury <= 100) || !safe(parsed.boss.hp) || !safe(parsed.boss.maxHp) || parsed.boss.maxHp === 0 || parsed.boss.hp > parsed.boss.maxHp || !Array.isArray(parsed.unlockedNodes)) throw Error('battle save');
+          const next = migrateA2(parsed);
+          cancelBattle(); state = next;
+          activeUnitIdx = Math.max(0,state.crew.findIndex(u=>u.hp>0)); battleRound = 1;
+          if (!battleUnlocked()) switchTab('story');
+          refreshAllUI();
+          showToast('成功讀取存檔！繼續你的航海冒險。', '📂');
+        } catch (err) {
+          showToast('存檔讀取失敗：請確認為本遊戲匯出的 .json 檔案。', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /* ============================================================
+     * 3. 頁籤切換與全域 UI 更新
+     * ============================================================ */
+    function switchTab(tab) {
+      if (!['story','battle','crew'].includes(tab) || (tab === 'battle' && !battleUnlocked())) return false;
+      if (isAnimating && tab !== battlePage) return false;
+      battlePage = tab; syncRAF();
+      const views = {
+        story: document.getElementById('viewStory'),
+        battle: document.getElementById('viewBattle'),
+        crew: document.getElementById('viewCrew')
+      };
+      const tabs = {
+        story: document.getElementById('tabStory'),
+        battle: document.getElementById('tabBattle'),
+        crew: document.getElementById('tabCrew')
+      };
+
+      Object.keys(views).forEach(k => {
+        views[k].classList.toggle('hidden', k !== tab);
+        tabs[k].className = k === tab
+          ? 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold btn-gold'
+          : 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold btn-ocean';
+      });
+
+      if (tab === 'battle') {
+        resizeCanvas(); renderBattleUI();
+      } else if (tab === 'crew') {
+        renderCrewView();
+      } else {
+        renderStoryView();
+      }
+    }
+
+    function updateHeaderUI() {
+      document.getElementById('uiBerries').textContent = state.berries.toLocaleString();
+      document.getElementById('uiShards').textContent = state.shards;
+      document.getElementById('logPoseBar').style.width = `${state.logPose}%`;
+      document.getElementById('logPoseText').textContent = `${state.logPose}%`;
+    }
+
+    function refreshAllUI() {
+      updateHeaderUI();
+      renderStoryView();
+      renderBattleUI();
+      renderCrewView();
+    }
+
+    /* ============================================================
+     * 4. 故事與航海探索視圖
+     * ============================================================ */
+    function renderStoryView() {
+      updateHeaderUI();
+      glGallery();
+
+      // 渲染島嶼節點
+      const nodesEl = document.getElementById('mapNodesContainer');
+      nodesEl.innerHTML = STORY_NODES.map(node => {
+        const unlocked = state.unlockedNodes.includes(node.id);
+        const active = state.currentNodeId === node.id;
+        return `
+          <button
+            onclick="selectStoryNode('${node.id}')"
+            ${!unlocked ? 'disabled' : ''}
+            class="text-left p-3 rounded-xl border transition-all ${
+              active
+                ? 'bg-gradient-to-br from-amber-500/30 to-amber-900/40 border-yellow-300 shadow-lg'
+                : unlocked
+                  ? 'bg-slate-900/70 hover:bg-slate-800 border-yellow-500/30'
+                  : 'bg-slate-950/60 border-slate-700/40 opacity-50 cursor-not-allowed'
+            }"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xl">${unlocked ? node.icon : '🔒'}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${active ? 'bg-yellow-400 text-slate-900' : 'bg-slate-800 text-slate-300'}">
+                ${active ? '目前位置' : unlocked ? '已解鎖' : '未解鎖'}
+              </span>
+            </div>
+            <div class="font-bold text-sm text-amber-100">${node.name}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 渲染當前劇情卡片
+      const node = STORY_NODES.find(n => n.id === state.currentNodeId) || STORY_NODES[0];
+      document.getElementById('storyChapterBadge').textContent = node.chapter;
+      document.getElementById('storyTitle').textContent = node.name;
+      document.getElementById('storyNodeIcon').textContent = node.icon;
+      document.getElementById('storyText').textContent = node.text;
+
+      const choicesEl = document.getElementById('storyChoicesContainer');
+      choicesEl.innerHTML = node.choices.map((c, idx) => {
+        const disabled = !!state.flags.events[eventId(node.id,idx)] || (c.costBerries && state.berries < c.costBerries) || (c.flagCheck && state.flags[c.flagCheck]);
+        const doneLabel = state.flags.events[eventId(node.id,idx)] ? '（已完成）' : '';
+        return `
+          <button
+            onclick="handleStoryChoice('${node.id}', ${idx})"
+            ${disabled ? 'disabled' : ''}
+            class="w-full text-left px-4 py-3 rounded-xl font-bold text-sm transition flex items-center justify-between ${
+              disabled
+                ? 'bg-amber-950/20 text-amber-950/50 cursor-not-allowed border border-amber-900/20'
+                : 'bg-amber-950 hover:bg-amber-900 text-amber-100 shadow-md border border-amber-700'
+            }"
+          >
+            <span>➤ ${c.label}${doneLabel}</span>
+            ${c.costBerries ? `<span class="text-xs text-yellow-300">฿ ${c.costBerries.toLocaleString()}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // 渲染果實探索技能
+      const fieldSkills = [
+        {
+          id: 'fieldRubberUsed',
+          title: '橡膠果實・伸長跨越',
+          desc: '拉住岩壁跨越斷崖，獲得隱藏寶箱 ฿60,000',
+          icon: '🤸',
+          reward: () => {
+            state.berries += 60000;
+            showToast('魯夫用橡膠手臂取得懸崖寶箱！獲得 ฿60,000。', '💰');
+          }
+        },
+        {
+          id: 'fieldFlowerUsed',
+          title: '花花果實・隔牆開關',
+          desc: '羅賓的協助：從門後開啟密室，獲得果實碎片×3',
+          icon: '🌸',
+          reward: () => {
+            state.shards += 3;
+            showToast('成功開啟密室機關！獲得果實碎片×3。', '🔮');
+          }
+        },
+        {
+          id: 'fieldFireUsed',
+          title: '燒燒果實・蒸發障礙',
+          desc: '艾斯的餘火支援：淨化沙岩，全員攻擊 +15',
+          icon: '🔥',
+          reward: () => {
+            state.crew.forEach(u => u.atk += 15);
+            showToast('燃起鬥志！全隊攻擊力永久 +15。', '🔥');
+          }
+        }
+      ];
+
+      document.getElementById('fieldSkillsContainer').innerHTML = fieldSkills.map(fs => {
+        const used = state.flags[fs.id];
+        return `
+          <button
+            onclick="useFieldSkill('${fs.id}')"
+            ${used ? 'disabled' : ''}
+            class="w-full text-left p-3 rounded-xl border transition ${
+              used
+                ? 'bg-slate-900/40 border-slate-700/40 opacity-50 cursor-not-allowed'
+                : 'bg-slate-900/80 hover:bg-slate-800 border-yellow-500/40'
+            }"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-amber-200">${fs.icon} ${fs.title}</span>
+              <span class="text-[11px] font-bold ${used ? 'text-slate-400' : 'text-emerald-300'}">${used ? '已施展' : '點擊施展'}</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">${fs.desc}</p>
+          </button>
+        `;
+      }).join('');
+
+      // 儲存供點擊查詢
+      window._fieldSkillsMap = Object.fromEntries(fieldSkills.map(f => [f.id, f]));
+
+      // 冒險旗標摘要
+      document.getElementById('storyFlagsList').innerHTML = `
+        <li class="flex justify-between"><span>🪣 沙漠大水桶：</span><span class="${state.flags.hasWaterBucket ? 'text-sky-300 font-bold' : 'text-slate-400'}">${state.flags.hasWaterBucket ? '已持有（可破防）' : '未取得'}</span></li>
+        <li class="flex justify-between"><span>⚔️ 克洛克達爾：</span><span class="${state.boss.defeated ? 'text-emerald-300 font-bold' : 'text-amber-300'}">${state.boss.defeated ? '已擊敗' : '等待決戰'}</span></li>
+        <li class="flex justify-between"><span>📰 世界報紙報導：</span><span class="text-yellow-300 font-bold">${state.flags.newsCount} 篇</span></li>
+      `;
+    }
+
+    function selectStoryNode(nodeId) {
+      if (!STORY_NODES.some(n=>n.id===nodeId) || !state.unlockedNodes.includes(nodeId)) return false;
+      state.currentNodeId = nodeId;
+      renderStoryView();
+    }
+
+    function handleStoryChoice(nodeId, choiceIdx) {
+      const node = STORY_NODES.find(n => n.id === nodeId);
+      if (!node || !state.unlockedNodes.includes(nodeId) || state.currentNodeId !== nodeId || !Number.isInteger(choiceIdx)) return false;
+      const choice = node.choices[choiceIdx];
+      if (!choice) return false;
+      const id = eventId(nodeId,choiceIdx);
+      const repeatable = nodeId === 'alubarna' || (nodeId === 'rainbase' && choiceIdx === 1);
+      if ((!repeatable && state.flags.events[id]) || (choice.flagCheck && state.flags[choice.flagCheck]) || (choice.costBerries && state.berries < choice.costBerries)) return false;
+      const deltas = {'nanohana:0':[[state.crew[0].bounty,5000000],[state.flags.newsCount,1]],'nanohana:1':[[state.berries,35000],[state.shards,2],[state.crew[0].bounty,10000000],[state.crew[1].bounty,8000000],[state.flags.newsCount,1]],'yuba:0':[[state.shards,3],[state.crew[2].atk,20]],'yuba:1':[[state.berries,50000],[state.crew[0].bounty,5000000]],'rainbase:0':[[state.berries,80000],[state.shards,3],[state.crew[0].bounty,8000000],[state.crew[2].bounty,4000000],[state.flags.newsCount,1]]};
+      if (!(deltas[id] || []).every(([n,d])=>safe(n+d))) return false;
+      if (!transaction(()=>{ if (!repeatable) state.flags.events[id]=true; choice.action(); })) return false;
+      updateHeaderUI();
+      renderStoryView();
+    }
+
+    function useFieldSkill(id) {
+      if (!['fieldRubberUsed','fieldFlowerUsed','fieldFireUsed'].includes(id) || state.flags[id] || !window._fieldSkillsMap?.[id]) return false;
+      const deltas = id==='fieldRubberUsed'?[[state.berries,60000]]:id==='fieldFlowerUsed'?[[state.shards,3]]:state.crew.map(u=>[u.atk,15]);
+      if (!deltas.every(([n,d])=>safe(n+d))) return false;
+      if (!transaction(()=>{state.flags[id] = true; window._fieldSkillsMap[id].reward();})) return false;
+      updateHeaderUI();
+      renderStoryView();
+    }
+
+    /* ============================================================
+     * 5. 戰術戰鬥系統與動態 Canvas 演出
+     * ============================================================ */
+    const canvas = document.getElementById('battleCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 800;
+      canvas.height = rect.height || 340;
+      if (sandParticles.length === 0) {
+        for (let i = 0; i < 45; i++) {
+          sandParticles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: -1.2 - Math.random() * 2.2,
+            vy: (Math.random() - 0.5) * 0.6,
+            r: 1 + Math.random() * 2.5
+          });
+        }
+      }
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function addBattleLog(text, colorClass = 'text-slate-200') {
+      const log = document.getElementById('battleLog');
+      const div = document.createElement('div');
+      div.className = `leading-snug ${colorClass}`;
+      div.textContent = text;
+      log.prepend(div);
+      while (log.children.length > 100) log.lastElementChild.remove();
+    }
+
+    function renderBattleUI() {
+      // Boss 血條與狀態標籤
+      const boss = state.boss;
+      const hpPct = Math.max(0, (boss.hp / boss.maxHp) * 100);
+      document.getElementById('bossHpBar').style.width = `${hpPct}%`;
+      document.getElementById('bossHpText').textContent = `${Math.max(0, boss.hp)} / ${boss.maxHp}`;
+
+      const badges = document.getElementById('bossStatusBadges');
+      if (boss.wetTurns > 0) {
+        badges.innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-bold border border-sky-300">💧 潮濕破防（剩餘 ${boss.wetTurns} 回合）</span>`;
+      } else {
+        badges.innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-amber-900 text-amber-200 text-xs font-bold border border-amber-400">🏜️ 自然系元素化（乾燥・免疫普通物理）</span>`;
+      }
+
+      document.getElementById('battleTurnBanner').textContent = lost() ? '戰敗！請重新挑戰' : boss.defeated
+        ? '🎉 戰鬥勝利！'
+        : `回合 ${battleRound}・輪到 ${state.crew[activeUnitIdx].shortName}`;
+
+      // 水桶按鈕
+      const bucketBtn = document.getElementById('btnWaterBucket');
+      if (state.flags.hasWaterBucket && !boss.defeated) {
+        bucketBtn.classList.remove('hidden');
+      } else {
+        bucketBtn.classList.add('hidden');
+      }
+
+      // 我方 3 人隊伍卡片
+      document.getElementById('partyCardsContainer').innerHTML = state.crew.map((u, idx) => {
+        const isActive = idx === activeUnitIdx && !boss.defeated;
+        const hpP = Math.max(0, (u.hp / u.maxHp) * 100);
+        return `
+          <div onclick="selectActiveUnit(${idx})" class="cursor-pointer rounded-xl p-3 border transition ${
+            isActive
+              ? 'navy-panel border-yellow-300 ring-2 ring-yellow-400/50'
+              : 'bg-slate-900/75 border-slate-700/70 hover:border-yellow-500/40'
+          }">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${glPortrait(u.id,1)}</span>
+                <div>
+                  <div class="font-bold text-sm text-amber-100 leading-tight">${u.shortName}</div>
+                  <div class="text-[10px] text-slate-400">${u.gear2 ? '🔥 二檔強化中' : u.hasHaki ? '⚫ 武裝色霸氣' : u.fruitType}</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-yellow-300">Lv.${u.level}</span>
+            </div>
+            <!-- HP -->
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-1">
+              <div class="h-full bg-emerald-500 transition-all" style="width:${hpP}%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-300 mb-1.5">
+              <span>HP ${Math.max(0, u.hp)}/${u.maxHp}</span>
+              <span>奧義 ${u.fury}%</span>
+            </div>
+            <!-- 奧義條 -->
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all" style="width:${Math.min(100, u.fury)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 技能指令列
+      const unit = state.crew[activeUnitIdx];
+      document.getElementById('activeUnitTitle').textContent = `【${unit.shortName}】選擇行動技能`;
+      const skills = getSkillsForUnit(unit);
+      document.getElementById('skillButtonsContainer').innerHTML = skills.map(s => `
+        <button
+          onclick="executeSkill('${unit.id}', '${s.id}')"
+          ${(isAnimating || lost() || unit.hp <= 0 || boss.hp <= 0 || boss.defeated || (s.furyCost && unit.fury < s.furyCost)) ? 'disabled' : ''}
+          class="p-3 rounded-xl text-left transition border ${
+            s.ultimate
+              ? 'bg-gradient-to-br from-red-800 to-amber-800 border-yellow-300 hover:brightness-110'
+              : 'btn-ocean'
+          } disabled:opacity-45 disabled:cursor-not-allowed"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-sm text-white">${s.icon} ${s.name}</span>
+            ${s.furyCost ? `<span class="text-[10px] bg-black/40 px-1.5 py-0.5 rounded text-yellow-300">奧義 ${s.furyCost}</span>` : ''}
+          </div>
+          <div class="text-[11px] text-slate-200/90">${s.desc}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectActiveUnit(idx) {
+      if (!playable() || isAnimating || idx !== activeUnitIdx) return false;
+      renderBattleUI();
+    }
+
+    function getSkillsForUnit(u) {
+      if (u.id === 'luffy') {
+        return [
+          { id: 'pistol', name: '橡膠手槍', icon: '👊', desc: '基礎物理打擊（乾燥時會被沙鱷元素化閃避）' },
+          { id: 'gear2', name: '二檔切換', icon: '💨', desc: '大幅提升速度與傷害，並獲得 35 奧義值' },
+          { id: 'gigant', name: '橡膠巨人手槍', icon: '💥', desc: '超強奧義特寫！建議破防後施放', furyCost: 60, ultimate: true }
+        ];
+      }
+      if (u.id === 'zoro') {
+        return [
+          { id: 'onigiri', name: '鬼斬', icon: '⚔️', desc: '銳利斬擊，附帶微弱破甲效果' },
+          { id: 'hakiSlash', name: '龍卷風', icon: '🌪️', desc: '強力劍氣，可消耗沙鱷護盾並累積奧義' },
+          { id: 'sanzen', name: '三千世界', icon: '🗡️', desc: '三刀流奧義！無視部分元素化防禦', furyCost: 60, ultimate: true }
+        ];
+      }
+      return [
+        { id: 'rain', name: '天候卵・雨', icon: '🌧️', desc: '關鍵破防！使沙鱷陷入【潮濕】3 回合' },
+        { id: 'thunder', name: '雷雲棒・閃電', icon: '⚡', desc: '落雷攻擊，對【潮濕】目標造成 2.6 倍暴擊！' },
+        { id: 'mirage', name: '雷光槍・天候', icon: '⛈️', desc: '娜美奧義！全場雷暴並延長潮濕回合', furyCost: 60, ultimate: true }
+      ];
+    }
+
+    function useWaterBucket() {
+      if (!playable() || isAnimating || !state.flags.hasWaterBucket) return false;
+      state.flags.hasWaterBucket = false;
+      state.flags.waterBucketConsumed = true;
+      state.boss.wetTurns = 3;
+      spawnFloatingText('💧 潮濕破防！', canvas.width * 0.72, canvas.height * 0.35, '#38bdf8');
+      addBattleLog('🪣 使用了【沙漠大水桶】！克洛克達爾全身濕透，自然系元素化失效 3 回合！', 'text-sky-300 font-bold');
+      triggerScreenShake();
+      renderBattleUI();
+    }
+
+    function triggerCutIn(icon, sub, title) {
+      const ov = document.getElementById('cutinOverlay');
+      document.getElementById('cutinIcon').textContent = icon;
+      document.getElementById('cutinSub').textContent = sub;
+      document.getElementById('cutinTitle').textContent = title;
+      ov.classList.remove('active');
+      void ov.offsetWidth; // 強制 reflow 重新播放動畫
+      ov.classList.add('active');
+      battleLater(() => ov.classList.remove('active'), 1250);
+    }
+
+    function triggerScreenShake() {
+      const el = document.getElementById('battleStageWrapper');
+      el.classList.remove('screen-shake');
+      void el.offsetWidth;
+      el.classList.add('screen-shake');
+    }
+
+    function pushEffect(e) { if (effects.length >= 32) effects.shift(); effects.push(e); }
+    function spawnFloatingText(text, x, y, color = '#fff') {
+      if (floatingTexts.length >= 64) floatingTexts.shift();
+      floatingTexts.push({ text, x, y, color, life: 60, maxLife: 60 });
+    }
+
+    function executeSkill(unitId, skillId) {
+      if (!playable() || isAnimating) return false;
+      const unit = state.crew[activeUnitIdx];
+      if (!unit || unit.id !== unitId || unit.hp <= 0) return false;
+      const skill = getSkillsForUnit(unit).find(s => s.id === skillId);
+      if (!skill || !Number.isFinite(unit.fury) || unit.fury < (skill.furyCost || 0) || unit.fury > 100) return false;
+      isAnimating = true; renderBattleUI();
+      const boss = state.boss;
+      const targetX = canvas.width * 0.74;
+      const targetY = canvas.height * 0.56;
+
+      let delay = 550;
+
+      if (skillId === 'pistol') {
+        pushEffect({ type: 'rubber', progress: 0 });
+        battleLater(() => {
+          if (boss.wetTurns <= 0 && !unit.hasHaki) {
+            spawnFloatingText('MISS! 元素化', targetX, targetY - 50, '#fbbf24');
+            addBattleLog(`👒 魯夫使出【橡膠手槍】，但穿過了克洛克達爾的沙化身體！(MISS)`, 'text-amber-300');
+          } else {
+            const dmg = Math.round(unit.atk * (unit.gear2 ? 1.7 : 1.15) * (boss.wetTurns > 0 ? 1.45 : 1));
+            boss.hp = Math.max(0, boss.hp - dmg);
+            unit.fury = Math.min(100, unit.fury + 25);
+            hitstopTimer = 6;
+            triggerScreenShake();
+            spawnFloatingText(`-${dmg} 暴擊!`, targetX, targetY - 50, '#f87171');
+            addBattleLog(`👒 魯夫【橡膠手槍】命中實體，造成 ${dmg} 點傷害！`, 'text-red-300 font-bold');
+          }
+        }, 200);
+      } else if (skillId === 'gear2') {
+        unit.gear2 = true;
+        unit.fury = Math.min(100, unit.fury + 35);
+        spawnFloatingText('二檔啟動！', canvas.width * 0.22, canvas.height * 0.42, '#fb923c');
+        addBattleLog(`💨 魯夫進入【二檔】狀態！蒸氣噴發，攻擊與奧義大幅提升！`, 'text-orange-300 font-bold');
+      } else if (skillId === 'gigant') {
+        unit.fury -= 60;
+        delay = 1400;
+        triggerCutIn('👊', 'GOMU GOMU NO', '橡膠巨人手槍！');
+        battleLater(() => {
+          pushEffect({ type: 'rubberBig', progress: 0 });
+          const dmg = Math.round(unit.atk * (unit.gear2 ? 4.2 : 3.1) * (boss.wetTurns > 0 || unit.hasHaki ? 1.6 : 0.4));
+          boss.hp = Math.max(0, boss.hp - dmg);
+          hitstopTimer = 10;
+          triggerScreenShake();
+          spawnFloatingText(`-${dmg}!!`, targetX, targetY - 60, '#fde047');
+          addBattleLog(`💥 奧義【橡膠巨人手槍】爆發！造成 ${dmg} 點巨額傷害！`, 'text-yellow-300 font-bold');
+        }, 900);
+      } else if (skillId === 'onigiri') {
+        pushEffect({ type: 'slash', progress: 0 });
+        battleLater(() => {
+          const dmg = Math.round(unit.atk * (boss.wetTurns > 0 || unit.hasHaki ? 1.45 : 0.65));
+          boss.hp = Math.max(0, boss.hp - dmg);
+          unit.fury = Math.min(100, unit.fury + 25);
+          hitstopTimer = 5;
+          triggerScreenShake();
+          spawnFloatingText(`-${dmg}`, targetX, targetY - 45, '#4ade80');
+          addBattleLog(`⚔️ 索隆【鬼斬】劃破沙塵，造成 ${dmg} 點傷害！`, 'text-emerald-300');
+        }, 200);
+      } else if (skillId === 'hakiSlash') {
+        pushEffect({ type: 'slash', progress: 0 });
+        battleLater(() => {
+          const dmg = Math.round(unit.atk * (boss.wetTurns > 0 || unit.hasHaki ? 1.85 : 0.9));
+          boss.hp = Math.max(0, boss.hp - dmg);
+          unit.fury = Math.min(100, unit.fury + 30);
+          hitstopTimer = 6;
+          triggerScreenShake();
+          spawnFloatingText(`-${dmg}`, targetX, targetY - 50, '#86efac');
+          addBattleLog(`🌪️ 索隆【龍卷風】造成 ${dmg} 點傷害！`, 'text-emerald-300 font-bold');
+        }, 200);
+      } else if (skillId === 'sanzen') {
+        unit.fury -= 60;
+        delay = 1400;
+        triggerCutIn('🗡️', '三刀流奧義', '三千世界！');
+        battleLater(() => {
+          pushEffect({ type: 'slashBig', progress: 0 });
+          const dmg = Math.round(unit.atk * 3.8 * (boss.wetTurns > 0 || unit.hasHaki ? 1.35 : 0.85));
+          boss.hp = Math.max(0, boss.hp - dmg);
+          hitstopTimer = 10;
+          triggerScreenShake();
+          spawnFloatingText(`-${dmg}!!`, targetX, targetY - 60, '#4ade80');
+          addBattleLog(`🗡️ 奧義【三千世界】斬擊！造成 ${dmg} 點破防傷害！`, 'text-emerald-300 font-bold');
+        }, 900);
+      } else if (skillId === 'rain') {
+        boss.wetTurns = 3;
+        unit.fury = Math.min(100, unit.fury + 30);
+        pushEffect({ type: 'rain', progress: 0 });
+        spawnFloatingText('💧 潮濕破防！', targetX, targetY - 55, '#38bdf8');
+        addBattleLog(`🌧️ 娜美施放【天候卵・雨】！克洛克達爾陷入【潮濕】狀態 3 回合！`, 'text-sky-300 font-bold');
+      } else if (skillId === 'thunder') {
+        pushEffect({ type: 'lightning', progress: 0 });
+        battleLater(() => {
+          const mult = boss.wetTurns > 0 ? 2.6 : 1.1;
+          const dmg = Math.round(unit.atk * mult);
+          boss.hp = Math.max(0, boss.hp - dmg);
+          unit.fury = Math.min(100, unit.fury + 25);
+          hitstopTimer = 6;
+          triggerScreenShake();
+          spawnFloatingText(`-${dmg}${boss.wetTurns > 0 ? ' 感電!' : ''}`, targetX, targetY - 55, '#fde047');
+          addBattleLog(`⚡ 娜美【雷雲棒・閃電】劈下，造成 ${dmg} 點雷電傷害！`, 'text-yellow-300 font-bold');
+        }, 200);
+      } else if (skillId === 'mirage') {
+        unit.fury -= 60;
+        boss.wetTurns = Math.max(boss.wetTurns, 3);
+        delay = 1400;
+        triggerCutIn('⛈️', 'CLIMA-TACT', '雷光槍・天候！');
+        battleLater(() => {
+          pushEffect({ type: 'lightning', progress: 0 });
+          const dmg = Math.round(unit.atk * 4.1);
+          boss.hp = Math.max(0, boss.hp - dmg);
+          hitstopTimer = 10;
+          triggerScreenShake();
+          spawnFloatingText(`-${dmg}!!`, targetX, targetY - 60, '#fde047');
+          addBattleLog(`⛈️ 奧義【雷光槍・天候】造成 ${dmg} 點毀滅性雷擊！`, 'text-yellow-300 font-bold');
+        }, 900);
+      }
+
+      battleLater(() => {
+        if (boss.hp <= 0) {
+          if(!internalBattleVictory()) {abortBattle();return;}
+        } else {
+          // 切換下一名隊友，3人都動過則輪到 Boss 反擊
+          let next = state.crew.findIndex((u,i) => i > activeUnitIdx && u.hp > 0);
+          if (next < 0) { internalBossTurn(); next = state.crew.findIndex(u => u.hp > 0); }
+          activeUnitIdx = Math.max(0,next);
+        }
+        isAnimating = false;
+        finishBattle();
+      }, delay);
+    }
+
+    function internalBossTurn() {
+      const boss = state.boss;
+      if (boss.wetTurns > 0) boss.wetTurns -= 1;
+      const alive = state.crew.filter(u => u.hp > 0);
+      if (!alive.length) return false;
+      const target = alive[Math.floor(Math.random() * alive.length)];
+      const dmg = 55 + Math.floor(Math.random() * 45);
+      target.hp = Math.max(0, target.hp - dmg);
+      triggerScreenShake();
+      spawnFloatingText(`-${dmg}`, canvas.width * 0.24, canvas.height * 0.5, '#fbbf24');
+      addBattleLog(`🏜️ 克洛克達爾反擊【沙漠寶刀】命中 ${target.shortName}，造成 ${dmg} 點傷害！`, 'text-amber-400');
+      battleRound += 1;
+    }
+
+    function internalBattleVictory() {
+      if (!battleUnlocked() || state.boss.hp > 0 || state.boss.defeated) return false;
+      if (state.flags.crocodileDefeated) {
+        state.boss.defeated = true;
+        addBattleLog('重玩勝利（首通獎勵已領取）');
+        return true;
+      }
+      if (![[state.berries,200000],[state.shards,5],[state.flags.newsCount,1],...state.crew.map((u,i)=>[u.bounty,[70000000,52000000,16000000][i]])].every(([n,d])=>safe(n+d))) return false;
+      return transaction(()=>{
+      state.boss.defeated = true;
+      state.flags.crocodileDefeated = true;
+      state.berries += 200000;
+      state.shards += 5;
+      addBounty('luffy', 70000000);
+      addBounty('zoro', 52000000);
+      addBounty('nami', 16000000);
+      addBattleLog('🏆 擊敗七武海沙・克洛克達爾！阿拉巴斯坦的雨終於降下了！', 'text-yellow-300 font-bold text-sm');
+      openNewspaper(
+        '號外！七武海沙・克洛克達爾敗北！',
+        '王宮廣場傳來震天歡呼！草帽小子魯夫突破自然系沙沙果實的防線，親手終結了巴洛克華克的陰謀。世界政府已將魯夫懸賞金暴漲至 1 億貝里級別！',
+        '+ ฿ 138,000,000'
+      );
+      updateHeaderUI();
+      });
+    }
+
+    function resetBattle() {
+      if (!battleUnlocked()) return false;
+      cancelBattle(); importSequence++;
+      state.boss.hp = state.boss.maxHp;
+      state.boss.wetTurns = 0;
+      state.boss.defeated = false;
+      state.crew.forEach(u => {
+        u.hp = u.maxHp;
+        u.fury = 30;
+        u.gear2 = false;
+      });
+      activeUnitIdx = 0;
+      battleRound = 1;
+      if(deferredUI)deferredUI.push(()=>{document.getElementById('battleLog').innerHTML = ''});else document.getElementById('battleLog').innerHTML = '';
+      addBattleLog('⚔️ 戰鬥開始！提示：使用娜美的「天候卵・雨」或水桶破除自然系元素化。', 'text-sky-300');
+      renderBattleUI();
+    }
+
+    /* ============================================================
+     * 6. Canvas 動畫主迴圈
+     * ============================================================ */
+    function animateBattle() {
+      rafId = null; syncRAF();
+      if (document.hidden || document.getElementById('viewBattle').classList.contains('hidden')) return;
+      if (hitstopTimer > 0) {
+        hitstopTimer--;
+        return;
+      }
+
+      const w = canvas.width;
+      const h = canvas.height;
+      if (!w || !h) return;
+
+      // 背景：黃昏沙漠王宮漸層
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#1e293b');
+      bg.addColorStop(0.55, '#7c2d12');
+      bg.addColorStop(1, '#451a03');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // 沙丘剪影
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.72);
+      ctx.quadraticCurveTo(w * 0.3, h * 0.62, w * 0.6, h * 0.75);
+      ctx.quadraticCurveTo(w * 0.85, h * 0.82, w, h * 0.68);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 沙暴粒子
+      ctx.fillStyle = state.boss.wetTurns > 0 ? 'rgba(125,211,252,0.55)' : 'rgba(253,224,71,0.35)';
+      sandParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += state.boss.wetTurns > 0 ? 4.5 : p.vy;
+        if (p.x < 0) p.x = w;
+        if (p.y > h) p.y = 0;
+        if (p.y < 0) p.y = h;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 繪製我方 3 名角色 (左側)
+      const crewPos = [
+        { x: w * 0.24, y: h * 0.62 },
+        { x: w * 0.16, y: h * 0.78 },
+        { x: w * 0.12, y: h * 0.48 }
+      ];
+      state.crew.forEach((u, idx) => {
+        const pos = crewPos[idx];
+        const bob = Math.sin(Date.now() * 0.004 + idx) * 4;
+        // 選中光環
+        if (idx === activeUnitIdx && !state.boss.defeated) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(pos.x, pos.y + 22, 26, 10, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        glDrawCrew(ctx,u.id,pos.x,pos.y,w,h,bob);
+      });
+
+      // 繪製 Boss 克洛克達爾 (右側)
+      if (!state.boss.defeated) {
+        const bx = w * 0.74;
+        const by = h * 0.58 + Math.sin(Date.now() * 0.003) * 5;
+        // 潮濕或沙化光環
+        ctx.fillStyle = state.boss.wetTurns > 0 ? 'rgba(56,189,248,0.28)' : 'rgba(251,191,36,0.22)';
+        ctx.beginPath();
+        ctx.arc(bx, by - 12, 54, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '72px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🐊', bx, by + 10);
+      }
+
+      // 繪製動態技能特效
+      effects = effects.filter(ef => ef.progress < 1);
+      effects.forEach(ef => {
+        ef.progress += 0.06;
+        if (ef.type === 'rubber' || ef.type === 'rubberBig') {
+          const sx = w * 0.24;
+          const sy = h * 0.58;
+          const ex = sx + (w * 0.5) * Math.sin(ef.progress * Math.PI);
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = ef.type === 'rubberBig' ? 28 : 12;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(ex, sy);
+          ctx.stroke();
+        } else if (ef.type === 'slash' || ef.type === 'slashBig') {
+          const bx = w * 0.74;
+          const by = h * 0.52;
+          ctx.strokeStyle = '#86efac';
+          ctx.lineWidth = ef.type === 'slashBig' ? 12 : 6;
+          ctx.beginPath();
+          ctx.arc(bx, by, 60 * ef.progress, -1.2, 1.2);
+          ctx.stroke();
+        } else if (ef.type === 'lightning') {
+          ctx.strokeStyle = '#fef08a';
+          ctx.lineWidth = 6;
+          const bx = w * 0.74;
+          ctx.beginPath();
+          ctx.moveTo(bx + (Math.random() - 0.5) * 30, 0);
+          ctx.lineTo(bx - 20, h * 0.25);
+          ctx.lineTo(bx + 25, h * 0.4);
+          ctx.lineTo(bx, h * 0.6);
+          ctx.stroke();
+        }
+      });
+
+      // 浮動傷害數字
+      floatingTexts = floatingTexts.filter(ft => ft.life > 0);
+      floatingTexts.forEach(ft => {
+        ft.y -= 1.2;
+        ft.life -= 1;
+        ctx.save();
+        ctx.globalAlpha = ft.life / ft.maxLife;
+        ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#000';
+        ctx.fillText(ft.text, ft.x + 2, ft.y + 2);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      });
+    }
+
+    /* ============================================================
+     * 7. 惡魔果實與懸賞單視圖
+     * ============================================================ */
+    function renderCrewView() {
+      const totalBounty = state.crew.reduce((sum, u) => sum + u.bounty, 0);
+      document.getElementById('totalBountyText').textContent = `฿ ${totalBounty.toLocaleString()}`;
+
+      document.getElementById('wantedPostersContainer').innerHTML = state.crew.map((u, idx) => {
+        const upgradeCost = u.level * 40000;
+        const canUpgrade = state.berries >= upgradeCost && state.shards >= 1;
+        const canUnlockHaki = !u.hasHaki && state.shards >= 3;
+        return `
+          <div class="wanted-poster rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="text-center font-serif-tc font-black text-3xl tracking-[0.2em] border-b-2 border-amber-950 pb-1">
+                WANTED
+              </div>
+              <div class="my-3 h-28 rounded-lg bg-amber-950/10 border-2 border-amber-900/40 flex items-center justify-center text-6xl">
+                ${glPortrait(u.id,3)}
+              </div>
+              <div class="text-center text-xs font-bold tracking-widest text-amber-900">DEAD OR ALIVE</div>
+              <div class="text-center font-serif-tc font-black text-xl mt-0.5">${u.name}</div>
+              <div class="text-center font-serif-tc font-black text-lg text-red-900 my-1">
+                ฿ ${u.bounty.toLocaleString()} -
+              </div>
+              <div class="mt-3 text-xs space-y-1 bg-amber-950/10 rounded-lg p-2.5">
+                <div class="flex justify-between"><span>體系：</span><span class="font-bold">${u.fruitType}・${u.fruitName}</span></div>
+                <div class="flex justify-between"><span>等級 / 攻擊：</span><span class="font-bold">Lv.${u.level} / ATK ${u.atk}</span></div>
+                <div class="flex justify-between"><span>武裝色霸氣：</span><span class="font-bold ${u.hasHaki ? 'text-emerald-800' : 'text-amber-900'}">${u.hasHaki ? '已覺醒（可破自然系）' : '未覺醒'}</span></div>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2">
+              <button
+                onclick="upgradeCrew(${idx})"
+                ${!canUpgrade ? 'disabled' : ''}
+                class="w-full py-2 rounded-lg font-bold text-xs bg-amber-950 hover:bg-amber-900 text-amber-100 disabled:opacity-40 transition"
+              >
+                強化熟練度（฿${upgradeCost.toLocaleString()} + 碎片×1）
+              </button>
+              <button
+                onclick="unlockHaki(${idx})"
+                ${!canUnlockHaki ? 'disabled' : ''}
+                class="w-full py-2 rounded-lg font-bold text-xs ${
+                  u.hasHaki ? 'bg-emerald-800/30 text-emerald-950 cursor-default' : 'bg-red-900 hover:bg-red-800 text-white'
+                } disabled:opacity-50 transition"
+              >
+                ${u.hasHaki ? '✓ 已覺醒武裝色霸氣' : '覺醒武裝色霸氣（碎片×3）'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function upgradeCrew(idx) {
+      const u = state.crew[idx];
+      if (!u || !Number.isInteger(idx) || !safeResources()) return false;
+      const cost = u.level * 40000;
+      if (!safe(cost) || state.berries < cost || state.shards < 1 || ![u.level+1,u.atk+28,u.maxHp+65].every(safe)) return false;
+      state.berries -= cost;
+      state.shards -= 1;
+      u.level += 1;
+      u.atk += 28;
+      u.maxHp += 65;
+      u.hp = u.maxHp;
+      showToast(`${u.shortName} 提升至 Lv.${u.level}！攻擊與生命大幅提升。`, '⬆️');
+      updateHeaderUI();
+      renderCrewView();
+    }
+
+    function unlockHaki(idx) {
+      const u = state.crew[idx];
+      if (!u || !Number.isInteger(idx) || !safeResources() || u.hasHaki || state.shards < 3) return false;
+      state.shards -= 3;
+      u.hasHaki = true;
+      showToast(`${u.shortName} 成功覺醒【武裝色霸氣】！現在可直接擊中自然系實體！`, '⚫');
+      updateHeaderUI();
+      renderCrewView();
+    }
+
+    /* ============================================================
+     * 8. 啟動初始化
+     * ============================================================ */
+    window.onload = function () {
+      refreshAllUI();
+      addBattleLog('⚔️ 歡迎來到阿拉巴斯坦篇！建議先於【航海與故事】取得「沙漠大水桶」，或於戰鬥中用娜美的「天候卵・雨」破防。', 'text-sky-300');
+      resizeCanvas();
+      syncRAF();
+    };
+  
+
+// A4.4-A2.1 candidate: battle and import intentionally held.
+let saveDB, saveSeq=-1, saveBusy=false, saveStopped=true, saveStatus='尚未初始化';
+let deferredUI=null;
+function saveNotice(s){saveStatus=s;document.getElementById('saveStatus').textContent=s;}
+const originalToast=showToast, originalNews=openNewspaper;
+showToast=function(...a){if(deferredUI)deferredUI.push(()=>originalToast(...a));else originalToast(...a)};
+openNewspaper=function(...a){
+ if(!deferredUI)return originalNews(...a);
+ state.flags.newsCount++;
+ deferredUI.push(()=>{document.getElementById('newsHeadline').textContent=a[0];document.getElementById('newsBody').textContent=a[1];document.getElementById('newsBountyChange').textContent=a[2];document.getElementById('newspaperModal').classList.remove('hidden')});
+};
+async function startSave(){
+ if(saveBusy)return false;
+ saveBusy=true;saveStopped=true;
+ try{
+ saveDB=GrandLineStorage.createLockedStorage(window.localStorage,GrandLineValidator.parseSave,window.navigator?.locks);
+ let r=await saveDB.load();
+ if(r.status==='empty')r=await saveDB.initialize(DEFAULT_STATE);
+ if(r.status!=='ok')throw Error(r.status);
+ state=r.state;saveSeq=r.seq;saveStopped=false;saveNotice('存檔就緒 #'+saveSeq);refreshAllUI();return true;
+ }catch(e){saveStopped=true;saveNotice('存檔停止：'+e.message);return false}
+ finally{saveBusy=false}
+}
+async function persistAction(fn,args){
+ if(saveBusy||saveStopped)return false;
+ saveBusy=true;const before=structuredClone(state);let committed=false;deferredUI=[];
+ try{
+ const result=fn(...args);
+ if(result===false){state=before;refreshAllUI();return false}
+ const next=structuredClone(state), effects=deferredUI;
+ state=before;refreshAllUI();
+ if(JSON.stringify(next)===JSON.stringify(before)){deferredUI=null;for(const f of effects)f();return true;}
+ const r=await saveDB.commit(next,saveSeq);
+ if(r.status!=='ok'){saveStopped=r.status!=='rolledback';saveNotice('交易 '+r.status);return false}
+ state=r.state;saveSeq=r.seq;committed=true;deferredUI=null;saveNotice('存檔就緒 #'+saveSeq);refreshAllUI();
+ for(const f of effects)f();
+ return true;
+ }catch(e){if(!committed)state=before;saveStopped=true;saveNotice('交易停止：'+e.message);return false}
+ finally{deferredUI=null;saveBusy=false}
+}
+for(const name of ['selectStoryNode','handleStoryChoice','useFieldSkill','upgradeCrew','unlockHaki']){
+ const original=window[name];window[name]=(...args)=>persistAction(original,args);
+}
+const originalSwitch=switchTab;
+switchTab=function(tab){return originalSwitch(tab)};
+for(const name of ['importSave'])window[name]=()=>false;
+const originalLoad=window.onload;
+window.onload=async function(){if(await startSave())originalLoad()};
+
+
+// Battle action owns the existing saveBusy gate until final callback.
+let battleTxn=null;
+function restoreTurn(){activeUnitIdx=state.turn?.active??Math.max(0,state.crew.findIndex(u=>u.hp>0));battleRound=state.turn?.round??1;}
+const loadBattleSave=startSave;
+startSave=async function(){const ok=await loadBattleSave();if(ok){restoreTurn();renderBattleUI()}return ok};
+function beginBattle(){
+ if(saveBusy||saveStopped)return false;
+ saveBusy=true;deferredUI=[];
+ battleTxn={before:structuredClone(state),active:activeUnitIdx,round:battleRound};
+ return true;
+}
+function abortBattle(stop=false){
+ const t=battleTxn;if(!t)return false;
+ cancelBattle();state=t.before;activeUnitIdx=t.active;battleRound=t.round;
+ battleTxn=null;deferredUI=null;saveBusy=false;if(stop)saveStopped=true;
+ refreshAllUI();return false;
+}
+async function finishBattle(){
+ const t=battleTxn;if(!t)return false;
+ state.turn={active:activeUnitIdx,round:battleRound};
+ const next=structuredClone(state),ui=deferredUI;
+ state=t.before;activeUnitIdx=t.active;battleRound=t.round;
+ let committed=false;
+ try{
+ const r=await saveDB.commit(next,saveSeq);
+ if(r.status!=='ok'){saveNotice('戰鬥交易 '+r.status);return abortBattle(r.status!=='rolledback')}
+ state=r.state;saveSeq=r.seq;committed=true;restoreTurn();battleTxn=null;deferredUI=null;
+ saveNotice('存檔就緒 #'+saveSeq);refreshAllUI();for(const f of ui)f();return true;
+ }catch(e){saveStopped=true;saveNotice('戰鬥停止：'+e.message);if(!committed)return abortBattle(true);return false}
+ finally{saveBusy=false;deferredUI=null}
+}
+const rawBattleLog=addBattleLog;
+addBattleLog=function(...args){if(deferredUI)deferredUI.push(()=>rawBattleLog(...args));else rawBattleLog(...args)};
+const rawSkill=executeSkill,rawBucket=useWaterBucket,rawReset=resetBattle;
+executeSkill=function(...a){if(!beginBattle())return false;try{if(rawSkill(...a)===false)return abortBattle();return true}catch(e){return abortBattle(true)}};
+function immediateBattle(fn,args){if(!beginBattle())return false;try{if(fn(...args)===false)return abortBattle();return finishBattle()}catch(e){return abortBattle(true)}}
+useWaterBucket=(...a)=>immediateBattle(rawBucket,a);
+resetBattle=(...a)=>immediateBattle(rawReset,a);
+const battleSwitch=switchTab;
+switchTab=function(tab){if(saveBusy||saveStopped)return false;return battleSwitch(tab)};
+window.importSave=()=>false;
+
+// A4.4-A2.3 import/export transaction boundary
+let importReader=null;
+window.importSave=function(event){
+ const file=event.target.files[0];event.target.value='';
+ if(!file||saveBusy||saveStopped||isAnimating||file.size>1048576)return false;
+ const ticket=++importSequence, seq=saveSeq;
+ const reader=new FileReader();importReader=reader;
+ reader.onload=async e=>{
+  if(importReader!==reader||ticket!==importSequence||saveBusy||saveStopped||isAnimating||seq!==saveSeq)return false;
+  importReader=null;
+  let next;
+  try{GrandLineStorage.strictJSON(e.target.result);next=GrandLineValidator.parseSave(e.target.result)}
+  catch(err){return false}
+  const ok=await persistAction(()=>{state=next},[]);
+  if(ok){cancelBattle();restoreTurn();if(!battleUnlocked())switchTab('story');refreshAllUI();showToast('存檔已匯入','📂')}
+  return ok;
+ };
+ reader.onerror=reader.onabort=()=>{if(ticket===importSequence)importReader=null};
+ try{reader.readAsText(file);return true}catch(e){importReader=null;return false}
+};
+window.exportSave=function(){
+ if(saveBusy||saveStopped||isAnimating)return false;
+ let url;
+ try{
+ const raw=JSON.stringify(state,null,2);
+ GrandLineStorage.strictJSON(raw);GrandLineValidator.parseSave(raw);
+ url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='grandline-save.json';a.click();return true;
+ }catch(e){return false}finally{if(url!==undefined)URL.revokeObjectURL(url)}
+};
+
+// A4.4-A2.4: explicit, read-only diagnostics and safe reload.
+async function inspectSaveCenter(){
+ if(saveBusy||isAnimating)return false;
+ const el=document.getElementById('saveHealth');
+ try{
+ const db=GrandLineStorage.createLockedStorage(window.localStorage,GrandLineValidator.parseSave,window.navigator?.locks);
+ const rows=await db.inspect();
+ el.textContent=rows.map((r,i)=>['主存檔','備份一','備份二','備份三','主日誌','副日誌'][i]+'：'+({empty:'空白',valid:'正常',invalid:'損壞',conflict:'衝突'}[r.status])+(r.seq===undefined?'':' #'+r.seq)).join('\n')+'\n目前序號：'+saveSeq+'\n交易狀態：'+(saveStopped?'停止':'就緒');
+ return rows;
+ }catch(e){el.textContent='診斷失敗：'+e.message;return false}
+}
+async function reloadSaveCenter(){
+ if(saveBusy||isAnimating)return false;
+ ++importSequence;const reader=importReader;importReader=null;
+ if(reader&&typeof reader.abort==='function'){try{reader.abort()}catch(e){}}
+ const ok=await startSave();
+ if(ok){cancelBattle();restoreTurn();if(!battleUnlocked())switchTab('story');refreshAllUI()}
+ await inspectSaveCenter();return ok;
+}
+</script>
+<section id="saveCenter"><h2>存檔管理中心</h2><aside id="saveStatus" role="status">尚未初始化</aside><button onclick="inspectSaveCenter()">檢查存檔健康</button><button onclick="reloadSaveCenter()">安全重新讀取</button><pre id="saveHealth" role="status">尚未檢查</pre></section></body>
+</html>
